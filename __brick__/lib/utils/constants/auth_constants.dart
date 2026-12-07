@@ -24,6 +24,10 @@ class AuthReasons {
   /// The session ended without the reader asking: a refresh that failed, or
   /// a token the server revoked.
   static const String expired = 'expired';
+
+  /// A stored token with no account stored beside it — what a reinstall on
+  /// iOS leaves (the keychain outlives the app, its preferences do not).
+  static const String orphaned = 'orphaned';
 }
 
 /// Log tags for auth-related components.

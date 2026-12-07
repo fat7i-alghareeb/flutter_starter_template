@@ -49,6 +49,19 @@ class AuthManager {
 
     await tokenStorage.initialize();
 
+    // A token with no account beside it is not a session. iOS keeps the
+    // keychain — where the token lives — when the app is deleted, but not
+    // the preferences, where the account lives: a reinstall found the old
+    // token, read the reader as signed in with no user to show, and the first
+    // refresh then ended a session nobody had started. An Android backup can
+    // restore the same half. A fresh install has nobody signed in.
+    if (tokenStorage.cachedToken != null && state.user == null) {
+      printY(
+        '${AuthLogTags.authManager} token without an account — clearing it',
+      );
+      await tokenStorage.delete(AuthReasons.orphaned);
+    }
+
     final shouldLogExpiry = kDebugMode && state.user != null && !state.isGuest;
     if (shouldLogExpiry) {
       final expiry = await tokenStorage.loadExpiry();

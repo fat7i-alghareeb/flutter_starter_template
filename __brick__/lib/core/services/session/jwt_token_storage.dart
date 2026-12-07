@@ -27,6 +27,13 @@ class JwtTokenStorage extends BotMemoryTokenStorage<AuthTokenModel>
 
   AuthTokenModel? get cachedToken => _cachedToken;
 
+  /// When the stored access token stops being valid: the JWT's `exp`, else
+  /// `expiresIn`, else one hour after it was stored. Null with no token.
+  ///
+  /// Read synchronously by the refresh interceptor on every request, so it
+  /// never decodes the token itself (`isTokenExpiring`).
+  DateTime? get cachedExpiry => _cachedExpiry;
+
   /// Loads a previously stored token and initializes the in-memory cache.
   Future<void> initialize() async {
     try {
@@ -37,6 +44,7 @@ class JwtTokenStorage extends BotMemoryTokenStorage<AuthTokenModel>
       if (raw == null || raw.isEmpty) {
         printY('${AuthLogTags.jwtTokenStorage} no token found in storage');
         _cachedToken = null;
+        _cachedExpiry = null;
         await super.write(null);
         return;
       }
@@ -66,6 +74,7 @@ class JwtTokenStorage extends BotMemoryTokenStorage<AuthTokenModel>
       printR('${AuthLogTags.jwtTokenStorage} initialize error: $e');
       await _clearStorage();
       _cachedToken = null;
+      _cachedExpiry = null;
       await super.write(null);
     }
   }

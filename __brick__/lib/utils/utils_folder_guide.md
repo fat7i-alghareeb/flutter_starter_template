@@ -34,7 +34,7 @@ add it here and add a line to this file. Rules: `.ai/project-rules.md`.
 | `colored_print.dart` | Logging — never `print` or a bare `debugPrint`. Debug builds only. Convention: `printC` flow, `printG` success, `printY` warnings and redirects, `printR` errors, `printM` network responses; start with a tag constant |
 | `input_formatters.dart` | `ArabicToEnglishDigitsFormatter` (required on every numeric input), `AppNumericTextFormatter`, `AppStringOnlyFormatter` |
 | `device_helper.dart` | Device details and a stable device id (`device_info_plus`, `flutter_udid`); call this, not the packages |
-| `jwt_token_utils.dart` | Read a JWT's payload and expiry (no signature check) |
+| `jwt_token_utils.dart` | `isTokenExpiring` — whether a stored token expiry is within the refresh window |
 | `build_svg_icon.dart` | The standard SVG icon builder behind `AppIcon` |
 | `arabic_text.dart` | Arabic letter folding for search |
 

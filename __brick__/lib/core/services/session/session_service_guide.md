@@ -16,7 +16,7 @@ Storage, JWT refresh and status transitions stay in one place, and no widget mut
 
 | Method | What it does |
 | --- | --- |
-| `initialize()` | After the first frame: loads the stored user and guest flag, moves `authStatus` out of `Status.initial`, restores the token in `JwtTokenStorage`, subscribes to `authenticationStatus`. Never blocks `runApp` |
+| `initialize()` | After the first frame: loads the stored user and guest flag, moves `authStatus` out of `Status.initial`, restores the token in `JwtTokenStorage` — and drops it when no account is stored beside it (an iOS reinstall keeps the keychain but not the preferences) — subscribes to `authenticationStatus`. Never blocks `runApp` |
 | `login(user: …, token: …)` | Persists the user, clears the guest flag, sets `AuthStatus.authenticated()`, stores the token in secure storage, clears `sessionExpired` |
 | `logout()` | The reader asked to leave. Clears the user and tokens (see "after the session ends" below) |
 | `expireSession()` | The session ended without the reader asking (refresh failed, token revoked). Same cleanup, then sets `sessionExpired` so the UI can explain. Does nothing if nobody is signed in, so a second call is harmless |
@@ -71,11 +71,15 @@ page stays on the page they were on; the screen closes itself on success. With n
 
 ## Token refresh (`lib/core/network/dio_client.dart`)
 
-`createDioClient` installs `RefreshTokenInterceptor<AuthTokenModel>`: it adds `Authorization: Bearer <accessToken>`, refreshes when
-the token is about to expire (`isTokenAboutToExpire`) or the response is 401 — never when nobody is signed in or there is no token —
-using a dedicated `tokenDio` (so the refresh call is not itself intercepted), posts to `ApiEndpoints.refreshToken`, and writes the new
-`AuthTokenModel`. If the refresh fails or the token is revoked it calls **`AuthManager.expireSession()`**, which updates the notifier and
-the router reacts (the wall, with "your session has ended", or in guest-first mode a banner over the app).
+`createDioClient` installs `RefreshTokenInterceptor<AuthTokenModel>`: it adds `Authorization: Bearer <accessToken>` and refreshes when
+`shouldRefreshToken` says so — the response is 401, or the token expires within five minutes. The expiry is the one
+`JwtTokenStorage.cachedExpiry` stored with the token (the JWT's `exp`, else `expiresIn`, else one hour), so opaque, non-JWT tokens work
+too. It never refreshes when nobody is signed in, there is no token, or there is no base URL (the demo session). The refresh goes
+through a dedicated `tokenDio` (so the refresh call is not itself intercepted), posts to `ApiEndpoints.refreshToken`, and writes the new
+`AuthTokenModel`; the original request is then retried through the same `tokenDio`, which carries the localization and error
+interceptors so the retry has the same headers and the same `AppException` errors. If the refresh fails or the token is revoked it calls
+**`AuthManager.expireSession()`**, which updates the notifier and the router reacts (the wall, with "your session has ended", or in
+guest-first mode a banner over the app).
 
 ## Using it from a widget
 

@@ -4,8 +4,10 @@ import 'package:dio/dio.dart';
 import 'package:dio_refresh_bot/dio_refresh_bot.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../utils/helpers/app_strings.dart';
 import '../../utils/helpers/colored_print.dart';
 import '../../utils/helpers/jwt_token_utils.dart';
+import '../error/app_exception.dart';
 import '../network/api_config.dart';
 import '../network/api_endpoints.dart';
 import '../network/interceptors/custom_dio_interceptor.dart';
@@ -83,6 +85,8 @@ Dio createDioClient({
     dio: dio,
     authManager: authManager,
     tokenStorage: tokenStorage,
+    localizationInterceptor: localizationInterceptor,
+    errorInterceptor: errorInterceptor,
     logInterceptor: logInterceptor,
   );
 
@@ -104,22 +108,37 @@ Dio createDioClient({
 /// auth-related interceptors in one place.
 ///
 /// Responsibilities:
-/// //! Attach a lightweight `tokenDio` used only for the refresh call
-///     to avoid recursive interceptors and noisy logs.
+/// //! Attach a separate `tokenDio` for the refresh call, so the refresh is
+///     not itself intercepted by the refresh interceptor.
 /// //! Use [RefreshTokenInterceptor] from dio_refresh_bot to:
-///     - Decide *when* to refresh via [TokenProtocol.shouldRefresh].
+///     - Decide *when* to refresh via [shouldRefreshToken].
 ///     - Attach the `Authorization` header via [tokenHeaderBuilder].
 ///     - Call the backend refresh endpoint and persist new tokens.
 void _configureJwtFlow({
   required Dio dio,
   required AuthManager authManager,
   required JwtTokenStorage tokenStorage,
+  required LocalizationInterceptor localizationInterceptor,
+  required ErrorInterceptor errorInterceptor,
   required CustomDioInterceptor logInterceptor,
 }) {
-  // Lightweight Dio instance dedicated to the refresh token call to avoid
-  // recursion and noisy logs.
-  final tokenDio = Dio(dio.options)
-    ..interceptors.addAll(<Interceptor>[if (kDebugMode) logInterceptor]);
+  // dio_refresh_bot also RETRIES the original request through this instance
+  // once a refresh succeeds, so it needs the interceptors that request would
+  // have met after this one: without them the retry went out without the
+  // `lang` / `X-TimeZoneId` headers, and its failure reached the screen as an
+  // unmapped DioException («Unknown error») instead of an `AppException`.
+  // Not the refresh interceptor itself (recursion), not the mock layer (a
+  // mocked request never reaches the refresh interceptor).
+  final tokenDio = Dio(
+    dio.options.copyWith(
+      headers: Map<String, dynamic>.of(dio.options.headers),
+    ),
+  )
+    ..interceptors.addAll(<Interceptor>[
+      localizationInterceptor,
+      if (kDebugMode) logInterceptor,
+      errorInterceptor,
+    ]);
 
   // Attach RefreshTokenInterceptor from dio_refresh_bot.
   dio.interceptors.add(
@@ -130,26 +149,20 @@ void _configureJwtFlow({
       // Decide when we should refresh the token.
       tokenProtocol: TokenProtocol(
         shouldRefresh: (response, token) {
-          if (!authManager.isAuthenticated) {
-            printY('[DioClient] shouldRefresh=false (not authenticated)');
-            return false;
-          }
-          if (token == null || token.accessToken.isNotEmpty == false) {
-            printY('[DioClient] shouldRefresh=false (missing token)');
-            return false;
-          }
-
-          final aboutToExpire = isTokenAboutToExpire(token.accessToken);
-          final unauthorized = response?.statusCode == 401;
-
-          final should = aboutToExpire || unauthorized;
+          final should = shouldRefreshToken(
+            isAuthenticated: authManager.isAuthenticated,
+            hasServer: ApiConfig.baseUrl.isNotEmpty,
+            token: token,
+            expiry: tokenStorage.cachedExpiry,
+            statusCode: response?.statusCode,
+          );
           if (should) {
             printC(
               '[DioClient] shouldRefresh=true '
-              '(aboutToExpire=$aboutToExpire, unauthorized=$unauthorized)',
+              '(expiry=${tokenStorage.cachedExpiry}, '
+              'status=${response?.statusCode})',
             );
           }
-
           return should;
         },
       ),
@@ -217,9 +230,38 @@ void _configureJwtFlow({
         } catch (e) {
           printR('[DioClient] Token refresh failed: $e');
           await authManager.expireSession();
-          throw Exception('Token refresh failed: $e');
+          // An `AppException`, so the request that needed the refresh fails
+          // with words the reader can act on, not «Unknown error».
+          throw AppException.known(AppStrings.authSessionExpired, cause: e);
         }
       },
     ),
   );
+}
+
+/// Whether the access token should be refreshed before (or after) a request.
+///
+/// - Nobody signed in, or no token: never.
+/// - No server to refresh against (`ApiConfig.baseUrl` empty — the demo
+///   session): never. A refresh there can only fail, and failing ends the
+///   session.
+/// - The server answered 401: yes.
+/// - The token expires within five minutes ([isTokenExpiring] on the
+///   expiry `JwtTokenStorage` stored with it): yes.
+///
+/// The expiry is the stored one, not decoded from the token here: an opaque
+/// (non-JWT) token cannot be decoded, and treating that as «expired»
+/// refreshed it before every request.
+@visibleForTesting
+bool shouldRefreshToken({
+  required bool isAuthenticated,
+  required bool hasServer,
+  required AuthToken? token,
+  required DateTime? expiry,
+  required int? statusCode,
+  DateTime? now,
+}) {
+  if (!isAuthenticated || !hasServer) return false;
+  if (token == null || token.accessToken.isEmpty) return false;
+  return statusCode == 401 || isTokenExpiring(expiry, now: now);
 }
