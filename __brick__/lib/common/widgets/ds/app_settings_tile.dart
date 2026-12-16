@@ -185,11 +185,13 @@ class AppSettingsTile extends StatelessWidget {
           ),
           if (value != null) ...<Widget>[
             const SizedBox(width: AppSpacing.sm),
-            Flexible(
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 200),
               child: Text(
                 value!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.end,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),

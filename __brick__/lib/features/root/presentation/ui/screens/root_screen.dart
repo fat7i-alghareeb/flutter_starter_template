@@ -9,6 +9,7 @@ import '../../../../../core/router/router_config.dart';
 import '../../../../../utils/constants/app_flow_constants.dart';
 import '../../../../showcase_feed/presentation/ui/screens/feed_screen.dart';
 import '../../../../showcase_feed/presentation/ui/widgets/feed_navigation.dart';
+import '../../../../settings/presentation/ui/screens/settings_screen.dart';
 import '../../../constants/root_constants.dart';
 import '../widgets/nav_bar/app_bottom_nav.dart';
 import '../widgets/nav_bar/app_side_nav.dart';
@@ -82,6 +83,7 @@ class _RootScreenState extends State<RootScreen> {
   /// Apple's and Material's badge guidance ask.
   final ValueNotifier<int> _alertsUnread = ValueNotifier<int>(3);
   bool _wasCurrent = true;
+  bool _showSettings = false;
 
   @override
   void initState() {
@@ -97,6 +99,7 @@ class _RootScreenState extends State<RootScreen> {
     // already open.
     _controller.addListener(_barVisibility.show);
     _controller.addListener(_clearAlertsBadge);
+    _controller.addListener(_onTabSelected);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -113,6 +116,12 @@ class _RootScreenState extends State<RootScreen> {
 
   void _clearAlertsBadge() {
     if (_controller.currentIndex == 4) _alertsUnread.value = 0;
+  }
+
+  void _onTabSelected() {
+    if (_showSettings && mounted) {
+      setState(() => _showSettings = false);
+    }
   }
 
   /// The notification prompt belongs HERE, not at start-up: asked behind the
@@ -156,6 +165,7 @@ class _RootScreenState extends State<RootScreen> {
   void dispose() {
     _controller.removeListener(_barVisibility.show);
     _controller.removeListener(_clearAlertsBadge);
+    _controller.removeListener(_onTabSelected);
     _alertsUnread.dispose();
     _barVisibility.dispose();
     if (getIt.isRegistered<LinkDispatcher>()) {
@@ -269,13 +279,14 @@ class _RootScreenState extends State<RootScreen> {
           destinations: destinations,
           extended: extended,
           short: layout.isShort,
+          settingsSelected: _showSettings,
           config: AppSideNavConfig(
             // On desktop the search lives in the title bar.
             showSearch: !layout.isDesktop,
             collapsible: nav == NavLayout.sidebar,
           ),
           onSearch: _search,
-          onSettings: () => AppNavigator.push<void>(context, AppPage.settings),
+          onSettings: () => setState(() => _showSettings = true),
           onAccount: () => _openAccount(context),
         ),
       );
@@ -293,7 +304,9 @@ class _RootScreenState extends State<RootScreen> {
             valueListenable: sideNav,
             builder: (context, collapsed, _) => buildSide(collapsed),
           ),
-        Expanded(child: tabs),
+        Expanded(
+          child: _showSettings ? const SettingsScreen(embedded: true) : tabs,
+        ),
       ],
     );
   }
@@ -311,9 +324,14 @@ class _RootScreenState extends State<RootScreen> {
     final auth = getIt.isRegistered<AuthStateNotifier>()
         ? getIt<AuthStateNotifier>()
         : null;
-    final page = auth != null && auth.isAuthenticated
-        ? AppPage.settings
-        : AppPage.login;
-    AppNavigator.push<void>(context, page);
+    if (auth != null && auth.isAuthenticated) {
+      if (AppLayoutScope.navOf(context) != NavLayout.bar) {
+        setState(() => _showSettings = true);
+        return;
+      }
+      AppNavigator.push<void>(context, AppPage.settings);
+      return;
+    }
+    AppNavigator.push<void>(context, AppPage.login);
   }
 }

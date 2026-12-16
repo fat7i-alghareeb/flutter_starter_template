@@ -39,7 +39,9 @@ import '../widgets/settings_pickers.dart';
 /// `easy_localization` already own them for the whole app, and a copy here
 /// would be a second answer that could disagree with the first.
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.embedded = false});
+
+  final bool embedded;
 
   static const String pageName = 'SettingsScreen';
 
@@ -101,65 +103,60 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     // Expanded windows: the groups on the start side, the chosen one beside
     // them — the shape of System Settings on macOS and Windows.
+    final Widget body;
     if (layout.isExpandedUp) {
-      return Scaffold(
-        appBar: AppBar(title: Text(AppStrings.settingsTitle)),
-        body: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            SizedBox(
-              width: SettingsScreen.paneWidth,
-              child: ListView(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  layout.gutter,
-                  AppSpacing.sm,
-                  AppSpacing.md,
-                  bottom,
-                ),
-                children: <Widget>[
-                  for (var i = 0; i < groups.length; i++)
-                    _PaneItem(
-                      icon: groups[i].icon,
-                      title: groups[i].title,
-                      selected: i == selected,
-                      onTap: () => setState(() => _selected = i),
-                    ),
-                  const _AccountGroup(),
-                ],
+      body = Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          SizedBox(
+            width: SettingsScreen.paneWidth,
+            child: ListView(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                layout.gutter,
+                AppSpacing.sm,
+                AppSpacing.md,
+                bottom,
               ),
+              children: <Widget>[
+                for (var i = 0; i < groups.length; i++)
+                  _PaneItem(
+                    icon: groups[i].icon,
+                    title: groups[i].title,
+                    selected: i == selected,
+                    onTap: () => setState(() => _selected = i),
+                  ),
+                const _AccountGroup(),
+              ],
             ),
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.topStart,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: SettingsScreen.maxContentWidth,
+          ),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.topStart,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: SettingsScreen.maxContentWidth,
+                ),
+                child: ListView(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    AppSpacing.md,
+                    AppSpacing.sm,
+                    layout.gutter,
+                    bottom,
                   ),
-                  child: ListView(
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      AppSpacing.md,
-                      AppSpacing.sm,
-                      layout.gutter,
-                      bottom,
+                  children: <Widget>[
+                    KeyedSubtree(
+                      key: ValueKey<int>(selected),
+                      child: groups[selected].content,
                     ),
-                    children: <Widget>[
-                      KeyedSubtree(
-                        key: ValueKey<int>(selected),
-                        child: groups[selected].content,
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       );
-    }
-
-    return Scaffold(
-      appBar: AppBar(title: Text(AppStrings.settingsTitle)),
-      body: Align(
+    } else {
+      body = Align(
         alignment: AlignmentDirectional.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
@@ -181,7 +178,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ]),
           ),
         ),
-      ),
+      );
+    }
+
+    if (widget.embedded) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              layout.gutter,
+              AppSpacing.lg,
+              layout.gutter,
+              AppSpacing.md,
+            ),
+            child: Text(
+              AppStrings.settingsTitle,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+          ),
+          Expanded(child: body),
+        ],
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text(AppStrings.settingsTitle)),
+      body: body,
     );
   }
 }

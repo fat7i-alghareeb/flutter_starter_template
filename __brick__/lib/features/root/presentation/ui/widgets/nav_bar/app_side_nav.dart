@@ -71,6 +71,7 @@ class AppSideNav extends StatelessWidget {
     required this.extended,
     this.config = const AppSideNavConfig(),
     this.short = false,
+    this.settingsSelected = false,
     this.onSearch,
     this.onSettings,
     this.onAccount,
@@ -85,6 +86,7 @@ class AppSideNav extends StatelessWidget {
 
   /// A compact-height window: destinations only.
   final bool short;
+  final bool settingsSelected;
 
   /// Runs a search typed into the sidebar's field.
   final ValueChanged<String>? onSearch;
@@ -112,78 +114,6 @@ class AppSideNav extends StatelessWidget {
         ? getIt<SideNavController>()
         : null;
 
-    final top = <Widget>[
-      if (config.showBrand && !short) _Brand(extended: extended),
-      if (extended && !short && config.showSearch && onSearch != null)
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.sm,
-            0,
-            AppSpacing.sm,
-            AppSpacing.sm,
-          ),
-          child: AppSearchField(
-            hintText: AppStrings.searchPlaceholder,
-            onSubmitted: onSearch,
-          ),
-        ),
-      if (extended && !short && config.showGroups)
-        _GroupLabel(AppStrings.navGroupBrowse),
-    ];
-
-    final items = ListenableBuilder(
-      listenable: controller,
-      builder: (context, _) {
-        final active = controller.barIndex.clamp(0, destinations.length - 1);
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            for (var i = 0; i < destinations.length; i++)
-              _SideNavItem(
-                icon: destinations[i].icon,
-                label: destinations[i].label,
-                badge: destinations[i].badge,
-                selected: i == active,
-                extended: extended,
-                short: short,
-                onTap: () => controller.setIndex(i),
-              ),
-          ],
-        );
-      },
-    );
-
-    final bottom = <Widget>[
-      if (extended && !short && config.showGroups && config.showSettings)
-        _GroupLabel(AppStrings.actionMore),
-      if (config.showSettings && !short)
-        _SideNavItem(
-          icon: AppIcons.settings,
-          label: AppStrings.settingsTitle,
-          selected: false,
-          extended: extended,
-          onTap: onSettings,
-        ),
-      if (config.showThemeToggle &&
-          !short &&
-          getIt.isRegistered<ThemeController>())
-        _ThemeToggle(extended: extended),
-      if (config.showAccount &&
-          !short &&
-          getIt.isRegistered<AuthStateNotifier>())
-        _Account(extended: extended, onTap: onAccount),
-      if (config.collapsible && !short && sideNav != null)
-        _SideNavItem(
-          icon: AppIcons.panelLeft,
-          label: extended ? AppStrings.navCollapse : AppStrings.navExpand,
-          selected: false,
-          extended: extended,
-          quiet: true,
-          showLabelInRail: false,
-          onTap: sideNav.toggle,
-        ),
-    ];
-
     final card = DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surface,
@@ -195,20 +125,104 @@ class AppSideNav extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(
           vertical: short ? AppSpacing.xs : AppSpacing.sm,
-          horizontal: extended ? AppSpacing.sm : 0,
         ),
         child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: IntrinsicHeight(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[...top, items, const Spacer(), ...bottom],
+          builder: (context, constraints) {
+            final showExtended = extended && constraints.maxWidth >= 180;
+
+            final top = <Widget>[
+              if (config.showBrand && !short) _Brand(extended: showExtended),
+              if (showExtended &&
+                  !short &&
+                  config.showSearch &&
+                  onSearch != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpacing.sm,
+                    0,
+                    AppSpacing.sm,
+                    AppSpacing.sm,
+                  ),
+                  child: AppSearchField(
+                    hintText: AppStrings.searchPlaceholder,
+                    onSubmitted: onSearch,
+                  ),
+                ),
+              if (showExtended && !short && config.showGroups)
+                _GroupLabel(AppStrings.navGroupBrowse),
+            ];
+
+            final items = ListenableBuilder(
+              listenable: controller,
+              builder: (context, _) {
+                final active = controller.barIndex.clamp(
+                  0,
+                  destinations.length - 1,
+                );
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    for (var i = 0; i < destinations.length; i++)
+                      _SideNavItem(
+                        icon: destinations[i].icon,
+                        label: destinations[i].label,
+                        badge: destinations[i].badge,
+                        selected: !settingsSelected && i == active,
+                        extended: showExtended,
+                        short: short,
+                        onTap: () => controller.setIndex(i),
+                      ),
+                  ],
+                );
+              },
+            );
+
+            final bottom = <Widget>[
+              if (showExtended && !short && config.showGroups && config.showSettings)
+                _GroupLabel(AppStrings.actionMore),
+              if (config.showSettings && !short)
+                _SideNavItem(
+                  icon: AppIcons.settings,
+                  label: AppStrings.settingsTitle,
+                  selected: settingsSelected,
+                  extended: showExtended,
+                  onTap: onSettings,
+                ),
+              if (config.showThemeToggle &&
+                  !short &&
+                  getIt.isRegistered<ThemeController>())
+                _ThemeToggle(extended: showExtended),
+              if (config.showAccount &&
+                  !short &&
+                  getIt.isRegistered<AuthStateNotifier>())
+                _Account(extended: showExtended, onTap: onAccount),
+              if (config.collapsible && !short && sideNav != null)
+                _SideNavItem(
+                  icon: AppIcons.panelLeft,
+                  label: extended ? AppStrings.navCollapse : AppStrings.navExpand,
+                  selected: false,
+                  extended: showExtended,
+                  quiet: true,
+                  showLabelInRail: false,
+                  onTap: sideNav.toggle,
+                ),
+            ];
+
+            return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(
+                horizontal: showExtended ? AppSpacing.sm : 0,
+              ),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[...top, items, const Spacer(), ...bottom],
+                  ),
                 ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
@@ -535,6 +549,8 @@ class _ThemeToggle extends StatelessWidget {
                     Expanded(
                       child: Text(
                         AppStrings.navDarkMode,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.labelLarge?.copyWith(
                           fontWeight: FontWeight.w500,
                         ),
