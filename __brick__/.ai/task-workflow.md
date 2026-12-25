@@ -15,7 +15,7 @@ If you cannot tell, ask one short question instead of guessing.
 ## Steps
 
 1. **Read.** `project-rules.md`, then the files its table sends you to for this task. List them in your first reply.
-2. **Inspect.** Read the files directly involved and the closest existing example. Search for something that already does
+2. **Inspect.** Read the files directly involved and the closest existing example. Search narrowly (`rg`, `fd`, or `codebase-memory-mcp` when installed) for something that already does
    what you need (`lib/common/common_folder_guide.md`, `lib/utils/utils_folder_guide.md`, `docs/PROJECT_MAP.md`).
    Prefer an existing pattern to a new abstraction.
 3. **Plan.** A few lines: files you will change, commands you will run, anything risky or undecided. Task-sized, not an essay.

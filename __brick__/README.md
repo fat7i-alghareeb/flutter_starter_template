@@ -33,12 +33,13 @@ VS Code: pick a configuration in Run and Debug (`.vscode/launch.json`).
 | `docs/CODEMAGIC.md` · `docs/SHOREBIRD.md` | CI and optional over-the-air patches |
 | `docs/AGENT_TASK_PROMPT_TEMPLATE.md` | Prompts to give a coding agent |
 
-## Working with Claude Code
+## Working with AI coding agents (Claude Code, Codex, Antigravity)
 
-`CLAUDE.md` and `.claude/` are set up to keep each chat cheap (see `docs/DECISIONS.md` → Working with Claude Code). In a new project
+`CLAUDE.md`, `AGENTS.md`, `.agents/` and `.claude/` all point to `.ai/project-rules.md` to keep each chat cheap (see `docs/DECISIONS.md` → Working with Claude Code). In a new project
 run **`/first-run`** once: it checks the platform folders, asks the project questions with options, and records the answers in
 `CLAUDE.md`. After each feature or new UI element **`/finish`** updates the docs, `docs/CODE_STYLE.md` and memory, and
-`dart run tool/widget_catalog.dart <word>` is the duplicate check before any new widget. Personal settings go in `CLAUDE.local.md` and `.claude/settings.local.json` (git-ignored).
+`dart run tool/widget_catalog.dart <word>` is the duplicate check before any new widget. Optional global tools: `init-cbmignore`,
+`extract-design --repo . --write`, `flutter-ui-lint lib/`, `/design-studio`, `/ui-audit`, and `/handoff` / `/resume`. Personal settings go in `CLAUDE.local.md` and `.claude/settings.local.json` (git-ignored).
 
 ## Make it yours
 

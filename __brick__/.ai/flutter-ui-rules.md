@@ -111,3 +111,9 @@ Values and the reasons behind them: `DESIGN_SYSTEM.md`. Window sizes and desktop
 
 - Every icon-only control has a label (`Semantics` / `Tooltip`). Never signal by colour alone — badges carry words.
 - Text contrast: primary ≥ 7:1, secondary ≥ 4.5:1; the edge of a control ≥ 3:1 (asserted in `app_theme_test.dart`).
+
+## Optional global UI tooling (when installed)
+
+- Run `flutter-ui-lint <path>` on edited screens/widgets (catches hardcoded colors, physical RTL APIs, Arabic `letterSpacing`, missing `SafeArea`, tiny tap targets, emoji icons).
+- Run `extract-design --repo . --write` only for a local `DESIGN.md` snapshot alongside `DESIGN_SYSTEM.md` (excluded via `.git/info/exclude`).
+- Use global `/design-studio` when exploring multiple layout/interaction options before changing production Dart code.

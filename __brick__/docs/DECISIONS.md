@@ -135,6 +135,9 @@ Figma design), `CODE_STYLE.md` and memory are updated for exactly what changed, 
 ### Savings never replace verification
 Tokens are saved by not re-reading, not loading unused rules and trimming test output (`tool/claude_test_filter.dart` adds
 `--reporter=failures-only`). Analyze and the relevant tests always run; plan mode is used for multi-file changes.
+Cross-agent entry points (`AGENTS.md`, `CLAUDE.md`, `.agents/`) all route to `.ai/project-rules.md` so Antigravity, Codex,
+and Claude Code share one contract alongside optional global tools (`init-cbmignore`, `flutter-ui-lint`, `extract-design`,
+`/design-studio`, `/handoff`/`/resume`).
 
 ## Start-up and delivery
 

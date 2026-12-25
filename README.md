@@ -16,7 +16,7 @@ one adaptive layout for phones, tablets, iPads and Windows/macOS windows (floati
 rail → sidebar, custom title bar), a mock-data layer, nested routing with deep links,
 auth modes, Arabic/English, 400+ tests, and release docs down to the Gradle line.
 
-> **Your manual steps** — create, Claude memory (`/first-run`, `/memory`, `/context`), branding, release — are one checklist, in order: [`NEW_PROJECT_CHECKLIST.md`](__brick__/docs/NEW_PROJECT_CHECKLIST.md).
+> **Your manual steps** — create, AI agent setup (`CLAUDE.md` / `AGENTS.md`, `/first-run`, `/memory`, `/context`), branding, release — are one checklist, in order: [`NEW_PROJECT_CHECKLIST.md`](__brick__/docs/NEW_PROJECT_CHECKLIST.md).
 
 [Quickstart](#-quickstart--zero-to-running-in-9-steps) ·
 [What you get](#-what-you-get) ·
@@ -222,11 +222,11 @@ mason make flutter_app_template --on-conflict overwrite
 | `package_name` | `com.yourcompany.my_app` | Android `applicationId` / iOS bundle id (must match `--org` + name) |
 | `project_description` | … | `pubspec.yaml` description |
 
-✅ `lib/`, `test/`, `assets/`, `docs/`, `tool/`, `.vscode/`, `.ai/`, `CLAUDE.md` and `.claude/` now exist.
+✅ `lib/`, `test/`, `assets/`, `docs/`, `tool/`, `.vscode/`, `.ai/`, `CLAUDE.md`, `AGENTS.md`, `.agents/` and `.claude/` now exist.
 
-> **Using Claude Code?** Open the project and run `/first-run` once: it asks the project questions (with options) and records
-> the answers so later chats stay cheap. Every manual step of a new project is in
-> [`NEW_PROJECT_CHECKLIST.md`](__brick__/docs/NEW_PROJECT_CHECKLIST.md).
+> **Using Claude Code, Codex, or Antigravity?** All three read `.ai/project-rules.md` (`CLAUDE.md` / `AGENTS.md`). In Claude Code, run `/first-run` once.
+> Optional global tools (`init-cbmignore`, `extract-design`, `flutter-ui-lint`, `/design-studio`, `/handoff`, `/resume`) are listed in `docs/COMMANDS.md`.
+> Every manual step of a new project is in [`NEW_PROJECT_CHECKLIST.md`](__brick__/docs/NEW_PROJECT_CHECKLIST.md).
 
 **4 · Dependencies and generated code**
 
@@ -478,7 +478,7 @@ edited in the generated app's code. Paths are inside the generated project.
 | Mock fixtures, request → fixture table, demo identity | `assets/mock/`, `lib/core/config/mock_routes.dart` (list each folder in `pubspec.yaml`), `mock_config.dart` | — |
 | CI workflows, keystore and App Store Connect names | `codemagic.yaml`, `docs/CODEMAGIC.md` | — |
 | VS Code launch configurations | `.vscode/launch.json` | — |
-| Claude Code behaviour | `CLAUDE.md` (project section filled by `/first-run`), `.claude/settings.json`, `.claude/rules/` | — |
+| AI agent behaviour (Claude Code, Codex, Antigravity) | `CLAUDE.md` (filled by `/first-run`), `AGENTS.md`, `.agents/`, `.claude/settings.json`, `.claude/rules/` | — |
 
 ---
 

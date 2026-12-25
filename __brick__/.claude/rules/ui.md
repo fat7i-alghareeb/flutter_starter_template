@@ -19,3 +19,4 @@ paths:
 
 Full text: `.ai/flutter-ui-rules.md`, `DESIGN_SYSTEM.md`. Before a new widget run `dart run tool/widget_catalog.dart <word>`;
 a near-duplicate is a question for the owner. A new design from Figma → `DESIGN_SYSTEM.md` §12.
+Global UI tools (when installed): `flutter-ui-lint <path>`, `/design-studio` (multi-option prototypes), `/ui-audit`.

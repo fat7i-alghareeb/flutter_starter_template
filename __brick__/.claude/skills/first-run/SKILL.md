@@ -24,5 +24,6 @@ Do this once, in order. Be economical: read each file at most once.
 5. **Record.** Replace the line under "This project" in `CLAUDE.md` with a short block (≤ 12 lines): name, platforms, auth mode,
    defaults, what is still pending. Save the non-obvious decisions as auto-memory (one fact per file, with the reason).
 6. **Manual checklist for me** (print it, short): `/memory` shows memory on; `/context` shows `CLAUDE.md` + rules loaded;
-   `.claude/settings.local.json` for personal settings; `CLAUDE.local.md` for private notes (both git-ignored).
+   `.claude/settings.local.json` for personal settings; `CLAUDE.local.md` for private notes (both git-ignored);
+   optionally run `init-cbmignore` and `extract-design --repo . --write` (local `.git/info/exclude` only, never edits `.gitignore`).
 7. Finish with: what you changed, what is pending, the first question for my next task. Do not commit.

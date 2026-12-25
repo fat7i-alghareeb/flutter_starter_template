@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Add string: $ARGUMENTS
 
-1. `grep` both `assets/l10n/en.json` and `ar.json` for the English and Arabic sentence — if one exists, reuse its key and stop.
+1. `rg -n` both `assets/l10n/en.json` and `ar.json` for the English and Arabic sentence — if one exists, reuse its key and stop.
 2. Add the key to **both** files (same dotted key; a counted sentence is a plural group with `.other`). If the Arabic is missing from
    the arguments, propose a natural one and ask me to confirm.
 3. `dart run tool/generate_app_strings.dart`. If it refuses, fix the files (do not work around).

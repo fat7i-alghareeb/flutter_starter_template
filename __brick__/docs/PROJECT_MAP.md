@@ -20,7 +20,7 @@ Rules for *how* to write code are in `.ai/project-rules.md`; this file is only t
 | `test/`, `integration_test/` | Unit, bloc, widget, golden and contract tests; one boot test on a device |
 | `android/ ios/ windows/ macos/ web/` | Created by `flutter create`; `windows/` and `macos/` runners are patched at generation time (`docs/DESKTOP_SETUP.md`) |
 | `.ai/` | Rules for AI agents, any tool. Start with `project-rules.md` |
-| `CLAUDE.md`, `.claude/` | Claude Code set-up: a small `CLAUDE.md` (token discipline, imports the digest), `settings.json` (permissions, a test-output hook), path-scoped `rules/`, manual `skills/` (`/first-run`, `/new-feature`, `/add-string`, `/release`, `/finish`) |
+| `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.agents/` | Cross-agent entry points (all point to `.ai/project-rules.md`), `settings.json`, path-scoped `rules/`, manual `skills/` (`/first-run`, `/new-feature`, `/add-string`, `/release`, `/finish`). Global optional tools: `init-cbmignore`, `extract-design`, `flutter-ui-lint`, `/design-studio`, `/handoff`, `/resume` |
 | `.vscode/launch.json` | Launch configurations (debug / profile / release × mock data × stage tools) |
 | `codemagic.yaml` | CI release workflows (`docs/CODEMAGIC.md`) |
 | `pubspec.yaml` | Dependencies, assets, `msix_config` (Windows Store package), version (the only source of the version) |

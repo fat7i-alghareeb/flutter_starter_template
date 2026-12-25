@@ -1,7 +1,7 @@
 # Project rules
 
-**Read this file first, every task** (Claude Code loads it automatically through `CLAUDE.md`; other tools are pointed here by their
-own rules file — do not open it a second time). {{project_title}} is one Flutter codebase for phones, tablets, iPads and
+**Read this file first, every task** (Claude Code loads it automatically through `CLAUDE.md`; Codex and Antigravity enter via
+`AGENTS.md` / `.agents/` — do not open it a second time). {{project_title}} is one Flutter codebase for phones, tablets, iPads and
 Windows/macOS windows, in Arabic (default) and English, light (default) and dark.
 
 This file is the entry point. It tells you what to read for your task and states the rules that
@@ -33,7 +33,7 @@ fail reviews. The detail lives in the files it points to — read those only whe
 | Any visible text | [`localization-rules.md`](localization-rules.md) |
 | A feature, or code that must look like the existing code | `docs/CODE_STYLE.md` · copy the closest finished feature (the reference is named in it) |
 | A reusable widget | `dart run tool/widget_catalog.dart <word>` first, then `lib/common/common_folder_guide.md` |
-| A helper, extension, constant | `lib/utils/utils_folder_guide.md` (grep for it first) |
+| A helper, extension, constant | `lib/utils/utils_folder_guide.md` (`rg` for it first) |
 | Mock data (`USE_MOCK=true`) | `assets/mock/README.md` |
 | Tests | `test/README.md` |
 | Finding a file | `docs/PROJECT_MAP.md` |
@@ -122,6 +122,13 @@ flutter run --dart-define=USE_MOCK=true     # the whole app on mock data
 ```
 
 Everything else: `docs/COMMANDS.md`.
+
+### Optional global AI tooling (when installed)
+
+- `init-cbmignore` — creates local `.cbmignore` and excludes local files via `.git/info/exclude` (never edit `.gitignore`).
+- `rg` / `fd` / `ast-grep` / `codebase-memory-mcp` / `context-mode` / `rtk` — narrow lookup and compressed output.
+- `extract-design --repo . --write` · `flutter-ui-lint <path>` · `/design-studio` · `/ui-audit` — UI grounding, static craft/RTL lint, and interactive prototypes.
+- `/handoff` · `/resume` — share progress between Antigravity, Codex, and Claude Code.
 
 ## Run the smallest check that proves the change
 

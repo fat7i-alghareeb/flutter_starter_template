@@ -1,10 +1,11 @@
 # Agent task prompts
 
-Copy-paste prompts for Claude Code, Codex, Cursor or any other coding agent working in this project. Pick one, fill the
+Copy-paste prompts for Claude Code, Codex, Antigravity, Cursor or any other coding agent working in this project. Pick one, fill the
 brackets, paste it.
 
-The rules are **not** repeated here. `.ai/project-rules.md` is the single source — every prompt sends the agent to it, so a
+The rules are **not** repeated here. `.ai/project-rules.md` (via `CLAUDE.md` / `AGENTS.md`) is the single source — every prompt sends the agent to it, so a
 rule changed there is changed everywhere. Say **what** you want and **how you will judge it**; leave the how to the agent.
+Global tools (when installed): use `/design-studio` for multi-option UI prototypes, `flutter-ui-lint lib/` for UI/RTL checks, and `/handoff` / `/resume` to move between agents.
 
 | Prompt | Use it for |
 | --- | --- |

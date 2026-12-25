@@ -22,17 +22,18 @@ The steps that are yours, in order, for every new project made from this brick. 
 - [ ] **Baseline:** `flutter analyze` must end with *No issues found!*, then `flutter test`. Fix nothing yet — just know the baseline.
 - [ ] `flutter run --dart-define=USE_MOCK=true` — the app opens, in Arabic and light.
 
-## 2. Set up Claude for this project (once)
+## 2. Set up AI coding agents for this project (once)
 
-- [ ] Open the project folder in Claude Code.
-- [ ] Run **`/first-run`**. It checks the platform folders, runs the baseline, asks the project questions (with options) and
+- [ ] Open the project folder in Claude Code, Codex, or Antigravity (`CLAUDE.md` and `AGENTS.md` both point to `.ai/project-rules.md`).
+- [ ] In Claude Code, run **`/first-run`**. It checks the platform folders, runs the baseline, asks the project questions (with options) and
       records the answers under "This project" in `CLAUDE.md`.
+- [ ] Optional local tooling (keeps `.gitignore` untouched): `init-cbmignore` and `extract-design --repo . --write`.
 - [ ] Answer how you pay for Claude. On an **API key**, add `"promptCacheTtl": "1h"` to `.claude/settings.local.json`
       (a subscription already gets one hour).
 - [ ] `/memory` — auto memory is **on**.
 - [ ] `/context` — shows `CLAUDE.md` and `.ai/project-rules.md` loaded, and no surprises.
 - [ ] Private notes go in `CLAUDE.local.md`; personal settings in `.claude/settings.local.json` (both git-ignored).
-- [ ] Commit `CLAUDE.md` and `.claude/` so every chat, and everyone, starts from the same set-up.
+- [ ] Commit `CLAUDE.md`, `AGENTS.md` and `.claude/` so every chat, and everyone, starts from the same set-up.
 
 ## 3. Make it yours (decisions Claude will ask you)
 

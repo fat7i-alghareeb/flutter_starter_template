@@ -130,3 +130,16 @@ iOS: `docs/IOS_SETUP.md`. CI: `docs/CODEMAGIC.md`. Over-the-air patches
   reads it line by line) — regenerate it instead.
 - No `shorebird release|patch` by hand once Shorebird is set up — always
   `tool/shorebird.dart`.
+
+## Optional global AI & UI tooling
+
+When installed globally (`token-engine` / `ui-engine`):
+
+```bash
+init-cbmignore                           # local .cbmignore + .git/info/exclude (never edits .gitignore)
+extract-design --repo . --write          # local DESIGN.md snapshot alongside DESIGN_SYSTEM.md
+flutter-ui-lint lib/ [--strict]          # 10-rule Flutter UI & RTL static craft linter
+```
+
+Slash commands (Claude Code, Codex, Antigravity): `/design-studio`, `/ui-build`, `/ui-vibe`,
+`/ui-polish`, `/ui-audit`, `/learn-taste`, `/handoff`, `/resume`.

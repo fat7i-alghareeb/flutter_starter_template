@@ -11,12 +11,12 @@ Every chat starts empty and everything loaded is paid for on every turn, so: loa
 
 - **Never re-read what you know.** A file you already read in this chat is not read again unless `git status` / `git diff` shows it
   changed. A fact that is in this file, the digest above, or memory is not looked up again. Read before you act, once.
-- **Read narrowly.** `grep` / a line range first; open a whole file only when you must edit it or the structure matters. Never read
+- **Read narrowly.** `rg` / `fd` / `ast-grep` or a line range first (`codebase-memory-mcp` for architecture/callers); open a whole file only when you must edit it or the structure matters. Never read
   generated files (`*.freezed.dart`, `*.g.dart`, `injectable.config.dart`, `assets.gen.dart`, `lib/utils/gen/app_strings.g.dart`):
-  find an `AppStrings` getter with `grep -n "'the.key'" lib/utils/gen/app_strings.g.dart` (getter = camelCase of the key).
+  find an `AppStrings` getter with `rg -n "'the.key'" lib/utils/gen/app_strings.g.dart` (getter = camelCase of the key).
 - **Details load on demand.** Path-scoped rules in `.claude/rules/` load themselves when you touch matching files. The long guides
   (`docs/`, `lib/**/*_guide.md`) are read only when the task needs them — use the digest's task table to pick, not a sweep.
-- **Delegate noise.** Wide exploration, log reading and long test output go to a subagent; only its summary comes back.
+- **Delegate noise.** Wide exploration, log reading and long test output go to a subagent (`scout`/`auditor`) or `context-mode`; only its summary comes back. `rtk` compresses verbose shell output when installed.
 - **Pick the model once, at the start**, and do not switch mid-task (a switch rebuilds the cache). Default: Sonnet, medium effort;
   Opus / high effort only for architecture or a hard bug; Haiku for simple subagents.
 - **One task per chat.** When a task is done and the next is unrelated, say so and suggest `/clear`. `/compact` only at a natural break.
@@ -34,9 +34,9 @@ Every chat starts empty and everything loaded is paid for on every turn, so: loa
   or add a parameter. Two near-duplicates, or about to write a second copy → **ask the owner** (merge / add a parameter / keep both)
   with the options; never silently duplicate, never silently refactor shared code.
 - **A new design (Figma or not)** becomes a rule: new component, token or visual rule → `DESIGN_SYSTEM.md`, and the widget with its
-  Figma node link → `lib/common/common_folder_guide.md`.
+  Figma node link → `lib/common/common_folder_guide.md`. For multi-option UI exploration use global `/design-studio`; verify UI edits with `flutter-ui-lint <path>` when installed.
 - **When a feature or a new UI element is done** (not for a bug fix): run `/finish` yourself — it updates only the docs that changed,
-  `CODE_STYLE.md` and memory, then reports in five lines.
+  `CODE_STYLE.md` and memory, then reports in five lines. Use `/handoff` / `/resume` when continuing across Antigravity, Codex, and Claude Code.
 
 ## Memory
 
