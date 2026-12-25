@@ -51,7 +51,7 @@ library;
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 
@@ -789,26 +789,17 @@ class _SkeletonFill extends LeafRenderObjectWidget {
 
 class _RenderSkeletonFill extends RenderBox {
   _RenderSkeletonFill({
-    required double? width,
-    required double? height,
-    required double radius,
-    required BoxShape shape,
-    required Color base,
-    required Color highlight,
-    required bool rtl,
-    required Size screen,
-    required Animation<double>? sweep,
-    required Animation<double>? visibility,
-  }) : _width = width,
-       _height = height,
-       _radius = radius,
-       _shape = shape,
-       _base = base,
-       _highlight = highlight,
-       _rtl = rtl,
-       _screen = screen,
-       _sweep = sweep,
-       _visibility = visibility;
+    required this._width,
+    required this._height,
+    required this._radius,
+    required this._shape,
+    required this._base,
+    required this._highlight,
+    required this._rtl,
+    required this._screen,
+    required this._sweep,
+    required this._visibility,
+  });
 
   double? _width;
   set width(double? v) {

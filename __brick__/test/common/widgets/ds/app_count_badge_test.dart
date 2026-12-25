@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:{{project_name}}/common/widgets/ds/app_bar_action.dart';
 import 'package:{{project_name}}/common/widgets/ds/app_count_badge.dart';

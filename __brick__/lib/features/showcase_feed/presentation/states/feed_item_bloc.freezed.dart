@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'feed_item_bloc.dart';
@@ -9,6 +9,7 @@ part of 'feed_item_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$FeedItemEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedItemEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedItemEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedItemEvent()';
+    return 'FeedItemEvent()';
 }
 
 
@@ -202,16 +203,18 @@ _$ItemStartedCopyWith<_ItemStarted> get copyWith => __$ItemStartedCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemStarted&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemStarted&&(identical(other.id, id) || other.id == id));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id);
+int get hashCode {
+    return Object.hash(runtimeType,id);
+}
 
 @override
 String toString() {
-  return 'FeedItemEvent.started(id: $id)';
+    return 'FeedItemEvent.started(id: $id)';
 }
 
 
@@ -263,7 +266,7 @@ class _ItemRetried implements FeedItemEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemRetried);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ItemRetried);
 }
 
 
@@ -272,7 +275,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedItemEvent.retried()';
+    return 'FeedItemEvent.retried()';
 }
 
 
@@ -295,7 +298,7 @@ class _SaveToggled implements FeedItemEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SaveToggled);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SaveToggled);
 }
 
 
@@ -304,7 +307,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedItemEvent.saveToggled()';
+    return 'FeedItemEvent.saveToggled()';
 }
 
 
@@ -330,16 +333,21 @@ $FeedItemStateCopyWith<FeedItemState> get copyWith => _$FeedItemStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedItemState&&(identical(other.id, id) || other.id == id)&&(identical(other.detailState, detailState) || other.detailState == detailState)&&(identical(other.relatedState, relatedState) || other.relatedState == relatedState)&&(identical(other.isSaved, isSaved) || other.isSaved == isSaved)&&(identical(other.saveToggles, saveToggles) || other.saveToggles == saveToggles));
+  final _this = this as FeedItemState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedItemState&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.detailState, _this.detailState) || other.detailState == _this.detailState)&&(identical(other.relatedState, _this.relatedState) || other.relatedState == _this.relatedState)&&(identical(other.isSaved, _this.isSaved) || other.isSaved == _this.isSaved)&&(identical(other.saveToggles, _this.saveToggles) || other.saveToggles == _this.saveToggles));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,detailState,relatedState,isSaved,saveToggles);
+int get hashCode {
+  final _this = this as FeedItemState;
+  return Object.hash(runtimeType,_this.id,_this.detailState,_this.relatedState,_this.isSaved,_this.saveToggles);
+}
 
 @override
 String toString() {
-  return 'FeedItemState(id: $id, detailState: $detailState, relatedState: $relatedState, isSaved: $isSaved, saveToggles: $saveToggles)';
+  final _this = this as FeedItemState;
+  return 'FeedItemState(id: ${_this.id}, detailState: ${_this.detailState}, relatedState: ${_this.relatedState}, isSaved: ${_this.isSaved}, saveToggles: ${_this.saveToggles})';
 }
 
 
@@ -368,7 +376,7 @@ class _$FeedItemStateCopyWithImpl<$Res>
 /// Create a copy of FeedItemState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? detailState = null,Object? relatedState = null,Object? isSaved = null,Object? saveToggles = null,}) {
-  return _then(_self.copyWith(
+  return _then(FeedItemState(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,detailState: null == detailState ? _self.detailState : detailState // ignore: cast_nullable_to_non_nullable
 as BlocStatus<FeedItemEntity>,relatedState: null == relatedState ? _self.relatedState : relatedState // ignore: cast_nullable_to_non_nullable
@@ -555,16 +563,18 @@ _$FeedItemStateCopyWith<_FeedItemState> get copyWith => __$FeedItemStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedItemState&&(identical(other.id, id) || other.id == id)&&(identical(other.detailState, detailState) || other.detailState == detailState)&&(identical(other.relatedState, relatedState) || other.relatedState == relatedState)&&(identical(other.isSaved, isSaved) || other.isSaved == isSaved)&&(identical(other.saveToggles, saveToggles) || other.saveToggles == saveToggles));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedItemState&&(identical(other.id, id) || other.id == id)&&(identical(other.detailState, detailState) || other.detailState == detailState)&&(identical(other.relatedState, relatedState) || other.relatedState == relatedState)&&(identical(other.isSaved, isSaved) || other.isSaved == isSaved)&&(identical(other.saveToggles, saveToggles) || other.saveToggles == saveToggles));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,detailState,relatedState,isSaved,saveToggles);
+int get hashCode {
+    return Object.hash(runtimeType,id,detailState,relatedState,isSaved,saveToggles);
+}
 
 @override
 String toString() {
-  return 'FeedItemState(id: $id, detailState: $detailState, relatedState: $relatedState, isSaved: $isSaved, saveToggles: $saveToggles)';
+    return 'FeedItemState(id: $id, detailState: $detailState, relatedState: $relatedState, isSaved: $isSaved, saveToggles: $saveToggles)';
 }
 
 

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show PointerDeviceKind;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:{{project_name}}/core/layout/app_layout_scope.dart';
 import 'package:{{project_name}}/core/theme/app_theme.dart';
@@ -153,6 +153,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: AppTheme.light,
           builder: (context, child) => AppLayoutHost(
             child: AppDesktopFrame(
@@ -170,7 +171,12 @@ void main() {
       await mouse.addPointer(location: Offset.zero);
       addTearDown(mouse.removePointer);
       await mouse.moveTo(
-        tester.getCenter(find.byTooltip(AppStrings.navDarkMode)),
+        tester.getCenter(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is Tooltip && widget.message == AppStrings.navDarkMode,
+          ),
+        ),
       );
       await tester.pump(const Duration(seconds: 1));
 
@@ -210,6 +216,46 @@ void main() {
       expect(find.bySemanticsLabel(AppStrings.actionClose), findsNothing);
       // The bar matches the system band the traffic lights sit in.
       expect(barHeight(tester), 28);
+    });
+
+    macos('traffic-lights band stays clear on the physical left in RTL and LTR',
+        (tester) async {
+      // Arabic RTL (pumpApp default): trailing theme & language buttons sit
+      // on the physical left and must still start after the traffic lights.
+      await pumpFrame(
+        tester,
+        config: AppTitleBarConfig(
+          onToggleTheme: () {},
+          onToggleLanguage: () {},
+        ),
+      );
+      expect(
+        tester.getRect(find.bySemanticsLabel(AppStrings.navDarkMode)).left,
+        greaterThanOrEqualTo(78),
+      );
+      expect(
+        tester.getRect(find.bySemanticsLabel(AppStrings.settingsLanguage)).left,
+        greaterThanOrEqualTo(78),
+      );
+
+      // English LTR: leading sidebar toggle sits on the physical left and must
+      // also start after the traffic lights.
+      await pumpApp(
+        tester,
+        AppDesktopFrame(
+          config: AppTitleBarConfig(onToggleSidebar: () {}),
+          child: const SizedBox.expand(key: marker),
+        ),
+        textDirection: TextDirection.ltr,
+        surfaceSize: TestDevices.desktop,
+        fullScreen: true,
+      );
+      expect(
+        tester
+            .getRect(find.bySemanticsLabel(AppStrings.windowToggleSidebar))
+            .left,
+        greaterThanOrEqualTo(78),
+      );
     });
   });
 }

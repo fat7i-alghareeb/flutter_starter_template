@@ -1,5 +1,5 @@
 // 🐦 Flutter imports:
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../common/imports/imports.dart'
     show AppStrings, EmptyStateWidget, FailedStateWidget;

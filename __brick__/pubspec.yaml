@@ -6,7 +6,8 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.10.1
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -14,63 +15,64 @@ dependencies:
 
   flutter_localizations:
     sdk: flutter
+  material_ui: ^1.14.0
 
   # UI / Design system
-  cupertino_icons: ^1.0.9
-  cached_network_image: ^3.4.1
+  cupertino_icons: ^2.0.0
+  cached_network_image: ^4.1.2
   flutter_animate: ^4.5.2
   animations: ^3.0.0
-  vector_graphics: ^1.2.2
+  vector_graphics: ^1.3.2
 
   # State management / DI / Routing
-  bloc: ^9.2.1
-  flutter_bloc: ^9.1.1
-  get_it: ^9.2.1
+  bloc: ^9.2.3
+  flutter_bloc: ^9.1.4
+  get_it: ^9.3.0
   injectable: ^3.0.0
-  go_router: ^18.0.0
+  go_router: ^18.2.1
 
   # Networking / Session
-  dio: ^5.9.2
+  dio: ^5.11.1
   dio_refresh_bot: ^2.2.1
-  shared_preferences: ^2.5.5
+  shared_preferences: ^2.5.6
   flutter_secure_storage: ^11.0.0
   jwt_decoder: ^2.0.1
 
   # Localization / Intl
   easy_localization: ^3.0.8
-  intl: ^0.20.2
-  flutter_timezone: ^5.1.0
-  intl_phone_number_input: ^0.7.5
+  intl: ^0.20.3
+  flutter_timezone: ^5.1.1
+  intl_phone_number_input: ^0.7.6
 
   # Forms
   reactive_forms: ^18.2.2
 
   # Device / Permissions
-  permission_handler: ^13.0.1
-  vibration: ^3.1.8
-  # Pinned: 13.2.0 dropped the Kotlin Gradle Plugin for AGP built-in Kotlin,
-  # which an app on `android.builtInKotlin=false` cannot enable
+  permission_handler: ^13.1.1
+  vibration: ^3.3.0
+  # 13.2.0 dropped the Kotlin Gradle Plugin for AGP built-in Kotlin; 13.3.0+
+  # conditionally applies KGP when `android.builtInKotlin=false`
   # (docs/ANDROID_RELEASE_SETUP.md).
-  device_info_plus: 13.1.0
-  flutter_udid: ^4.1.2
+  device_info_plus: ^13.3.0
+  flutter_udid: ^4.2.0
 
   # Codegen annotations
   freezed_annotation: ^3.1.0
-  flutter_local_notifications: ^22.0.0
-  firebase_messaging: ^16.3.0
-  firebase_core: ^4.10.0
-  timezone: ^0.11.0
-  objectbox: ^5.3.2
-  objectbox_flutter_libs: ^5.3.2
-  path_provider: ^2.1.5
-  device_preview_plus: ^2.8.1
+  flutter_local_notifications: ^23.2.0
+  firebase_messaging: ^17.2.0
+  firebase_core: ^5.3.0
+  timezone: ^0.11.2
+  objectbox: 6.0.0-rc.2
+  objectbox_flutter_libs: 6.0.0-rc.2
+  path_provider: ^2.1.7
+  device_preview_plus: ^2.9.9
 
   # Desktop window: the custom title bar, hidden-until-first-frame launch,
   # minimum size and window state (`docs/DESKTOP_SETUP.md`). No code on
   # Android or iOS: every call sits behind `AppPlatform.hasDesktopWindow`.
-  window_manager: ^0.5.2
+  window_manager: ^0.7.2
   # The displays, to put a remembered window back on a screen that exists.
-  screen_retriever: ^0.2.2
+  screen_retriever: ^0.4.2
   # A second launch on Windows focuses the running window instead.
   windows_single_instance: ^1.2.0
   # Links that open the desktop app: myapp://items/42 (Windows, macOS).
@@ -88,17 +90,17 @@ dev_dependencies:
   # mocktail over mockito: no codegen step, so a fake never goes stale after a
   # signature change — the compiler catches it instead of build_runner.
   mocktail: ^1.0.4
-  bloc_test: ^10.0.0
+  bloc_test: ^10.0.2
 
   # Lints
   flutter_lints: ^6.0.0
 
   # Code generation
-  build_runner: ^2.15.0
-  injectable_generator: ^3.0.2
-  freezed: ^3.2.5
-  flutter_gen_runner: ^5.14.1
-  vector_graphics_compiler: ^1.2.5
+  build_runner: ^2.16.2+1
+  injectable_generator: ^3.1.4
+  freezed: ^4.0.3
+  flutter_gen_runner: ^5.15.1
+  vector_graphics_compiler: ^1.3.4
 
   # Tooling
   flutter_launcher_icons: ^0.14.4
@@ -106,7 +108,7 @@ dev_dependencies:
   # Windows: the MSIX package for the Microsoft Store and for sideloading
   # (`dart run msix:create`, docs/DESKTOP_SETUP.md).
   msix: ^3.18.0
-  objectbox_generator: ^5.3.2
+  objectbox_generator: 6.0.0-rc.2
 
 flutter:
   uses-material-design: true

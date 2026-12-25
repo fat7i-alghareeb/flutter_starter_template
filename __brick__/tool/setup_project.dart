@@ -79,7 +79,8 @@ void main() {
     patch('windows/runner/main.cpp', patchWindowsMain);
   }
   if (macos.existsSync()) {
-    patch('macos/Runner/MainFlutterWindow.swift', patchMacosMainWindow);
+    // `window_manager` 0.6+/0.7+ runs on nativeapi (FFI) and no longer needs a
+    // `MainFlutterWindow.swift` patch (`hiddenWindowAtLaunch` was removed).
     patch('macos/Runner/DebugProfile.entitlements', patchMacosEntitlements);
     patch('macos/Runner/Release.entitlements', patchMacosEntitlements);
     patch(

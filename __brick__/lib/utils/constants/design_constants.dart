@@ -1,5 +1,5 @@
 import 'package:flutter/animation.dart';
-import 'package:flutter/material.dart' show EdgeInsets;
+import 'package:material_ui/material_ui.dart' show EdgeInsets;
 
 /// Spacing scale — `DESIGN_SYSTEM.md`.
 ///

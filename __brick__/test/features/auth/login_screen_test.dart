@@ -1,4 +1,8 @@
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy_material;
+// ignore: deprecated_member_use
+import 'package:flutter_localizations/flutter_localizations.dart' as legacy_l10n;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
@@ -70,6 +74,11 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp.router(
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          ...GlobalMaterialLocalizations.delegates,
+          // ignore: deprecated_member_use
+          ...legacy_l10n.GlobalMaterialLocalizations.delegates,
+        ],
         theme: brightness == Brightness.dark ? AppTheme.dark : AppTheme.light,
         routerConfig: router,
         builder: (context, child) => MediaQuery(
@@ -127,7 +136,7 @@ void main() {
   testWidgets('an empty email never reaches the server', (tester) async {
     await pumpOverPage(tester);
 
-    await tester.enterText(find.byType(TextField).first, '');
+    await tester.enterText(find.byType(legacy_material.TextField).first, '');
     await tester.tap(signInButton());
     await tester.pumpAndSettle();
 
@@ -154,7 +163,7 @@ void main() {
     await pumpOverPage(tester);
 
     expect(find.text(AppStrings.authTitle), findsOneWidget);
-    expect(find.byType(TextField), findsNWidgets(2));
+    expect(find.byType(legacy_material.TextField), findsNWidgets(2));
     expect(signInButton(), findsOneWidget);
     expect(find.text(AppStrings.authTerms), findsOneWidget);
   });
@@ -198,6 +207,11 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp.router(
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            ...GlobalMaterialLocalizations.delegates,
+            // ignore: deprecated_member_use
+            ...legacy_l10n.GlobalMaterialLocalizations.delegates,
+          ],
           theme: AppTheme.light,
           routerConfig: router,
           builder: (context, child) => AppLayoutHost(child: child!),

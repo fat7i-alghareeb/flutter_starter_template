@@ -1,8 +1,9 @@
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart';
 
 import '../platform/app_platform.dart';
 import 'app_shortcut_catalog.dart';

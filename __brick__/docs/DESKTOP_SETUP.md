@@ -31,9 +31,10 @@ that it does not recognise:
 | `windows/CMakeLists.txt` | `add_link_options(/ignore:4099 /ignore:4078)` | hides two harmless linker warnings from prebuilt libraries — see «Warnings that are hidden» below |
 | `windows/runner/flutter_window.cpp` | no `Show()` after the first frame | Dart restores the window's size and place, then shows it |
 | `windows/runner/main.cpp` | `SendAppLinkToInstance()` first | a launch with a link goes to the open window |
-| `macos/Runner/MainFlutterWindow.swift` | `hiddenWindowAtLaunch()` | no empty rectangle before the first frame |
 | `macos/Runner/*.entitlements` | `com.apple.security.network.client` | a sandboxed Mac app cannot make a request without it — every release-build call fails with «Operation not permitted» |
 | `macos/Runner/Info.plist` | `CFBundleURLTypes` | `myapp://…` opens the app |
+
+> **`window_manager` 0.7+ on macOS:** no `MainFlutterWindow.swift` edit is needed — `0.6+` moved to `nativeapi` (FFI) and removed `hiddenWindowAtLaunch()`.
 
 If the script reports a file it could not patch (`CHECK`), make the edit by
 hand from the table. Run it again any time: it skips what is already done.
@@ -196,7 +197,7 @@ code the app cannot change and nothing is wrong with the build:
 | --- | --- | --- |
 | `LNK4099` «PDB … not found; linking object as if no debug info» | the Firebase C++ SDK's `.lib` files, which point at `.pdb` files the SDK does not ship | only stepping into Firebase's own code in a debugger is affected |
 | `LNK4078` «multiple `.voltbl` sections…» | Microsoft's `msvcprtd.lib` linked with that prebuilt code | the link succeeds; no cause is documented |
-| CMake `CMP0169` | `objectbox_flutter_libs` | still fully supported; ObjectBox 5.3.2 is its newest stable release (`6.0.0-preview` is a prerelease) |
+| CMake `CMP0169` | `objectbox_flutter_libs` | still fully supported; template uses `6.0.0-rc.2` for Flutter 3.50 / Dart 3.14 compatibility (keep the default policy until the plugin drops `FetchContent_Populate`) |
 
 This hides the messages; it does not remove their causes. To see them again,
 delete the matching lines from `windows/CMakeLists.txt`.

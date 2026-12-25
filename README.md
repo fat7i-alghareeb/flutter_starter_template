@@ -3,8 +3,8 @@
 <img src="docs/readme/hero.svg" alt="Flutter Starter Template — clean architecture, design system, motion, mock data, tests" width="100%"/>
 
 [![Powered by Mason](https://img.shields.io/endpoint?url=https%3A%2F%2Ftinyurl.com%2Fmason-badge)](https://github.com/felangel/mason)
-![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-3.12-0175C2?logo=dart&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-410%2B-2E7D4F)
 ![Arabic + English](https://img.shields.io/badge/l10n-Arabic%20%2B%20English-3B5BDB)
 ![Codemagic ready](https://img.shields.io/badge/Codemagic-ready-F45E3F)
@@ -170,7 +170,7 @@ stateDiagram-v2
 
 ## 🚀 Quickstart — zero to running in 9 steps
 
-> **You need:** Flutter **3.44+** (Dart 3.12), Android Studio or Xcode, and Mason:
+> **You need:** Flutter **3.50+** (Dart 3.14), Android Studio or Xcode, and Mason:
 > `dart pub global activate mason_cli`
 
 **1 · Create the Flutter project** — it provides the platform folders; the brick provides everything else.

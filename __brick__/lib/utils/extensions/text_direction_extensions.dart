@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Determines [TextDirection] from the first non-whitespace character
 /// of a [String], with basic RTL script detection.

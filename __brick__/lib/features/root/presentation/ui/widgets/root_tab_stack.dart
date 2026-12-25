@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../utils/constants/design_constants.dart';
 import 'nav_bar/navigation_controller.dart';

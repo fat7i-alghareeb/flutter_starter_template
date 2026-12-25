@@ -1,5 +1,5 @@
 import 'package:dio_refresh_bot/dio_refresh_bot.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
@@ -127,6 +127,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp.router(
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         theme: AppTheme.light,
         routerConfig: router,
         builder: (context, child) => AppLayoutHost(child: child!),

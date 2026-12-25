@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'root_bloc.dart';
@@ -9,6 +9,7 @@ part of 'root_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$RootEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RootEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RootEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'RootEvent()';
+    return 'RootEvent()';
 }
 
 
@@ -191,7 +192,7 @@ class _Started implements RootEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -200,7 +201,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'RootEvent.started()';
+    return 'RootEvent.started()';
 }
 
 
@@ -223,7 +224,7 @@ class _GetAllRequested implements RootEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAllRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAllRequested);
 }
 
 
@@ -232,7 +233,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'RootEvent.getAllRequested()';
+    return 'RootEvent.getAllRequested()';
 }
 
 
@@ -255,16 +256,21 @@ $RootStateCopyWith<RootState> get copyWith => _$RootStateCopyWithImpl<RootState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RootState&&(identical(other.getAllState, getAllState) || other.getAllState == getAllState));
+  final _this = this as RootState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RootState&&(identical(other.getAllState, _this.getAllState) || other.getAllState == _this.getAllState));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,getAllState);
+int get hashCode {
+  final _this = this as RootState;
+  return Object.hash(runtimeType,_this.getAllState);
+}
 
 @override
 String toString() {
-  return 'RootState(getAllState: $getAllState)';
+  final _this = this as RootState;
+  return 'RootState(getAllState: ${_this.getAllState})';
 }
 
 
@@ -293,7 +299,7 @@ class _$RootStateCopyWithImpl<$Res>
 /// Create a copy of RootState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? getAllState = null,}) {
-  return _then(_self.copyWith(
+  return _then(RootState(
 getAllState: null == getAllState ? _self.getAllState : getAllState // ignore: cast_nullable_to_non_nullable
 as BlocStatus<List<RootEntity>>,
   ));
@@ -460,16 +466,18 @@ _$RootStateCopyWith<_RootState> get copyWith => __$RootStateCopyWithImpl<_RootSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RootState&&(identical(other.getAllState, getAllState) || other.getAllState == getAllState));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RootState&&(identical(other.getAllState, getAllState) || other.getAllState == getAllState));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,getAllState);
+int get hashCode {
+    return Object.hash(runtimeType,getAllState);
+}
 
 @override
 String toString() {
-  return 'RootState(getAllState: $getAllState)';
+    return 'RootState(getAllState: $getAllState)';
 }
 
 

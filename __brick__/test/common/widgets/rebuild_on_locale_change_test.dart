@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:{{project_name}}/common/widgets/rebuild_on_locale_change.dart';
 
@@ -9,6 +9,7 @@ String _word = 'حسابي';
 /// A language switch reaches every word on screen, and costs no state.
 void main() {
   Widget app(Locale locale) => MaterialApp(
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
     home: RebuildOnLocaleChange(
       locale: locale,
       child: const Scaffold(body: _Screen()),

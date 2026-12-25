@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/bloc_status.dart';
 import '../../../utils/constants/design_constants.dart';

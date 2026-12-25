@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A ground-coloured band behind the status bar, over a page that draws
 /// edge to edge.

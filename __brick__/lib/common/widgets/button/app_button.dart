@@ -1,6 +1,6 @@
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/injection/injectable.dart';
 import '../../../core/services/haptics/haptics_service.dart';

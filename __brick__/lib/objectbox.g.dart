@@ -8,7 +8,6 @@
 
 import 'dart:typed_data';
 
-import 'package:flat_buffers/flat_buffers.dart' as fb;
 import 'package:objectbox/internal.dart'
     as obx_int; // generated code can access "internal" functionality
 import 'package:objectbox/objectbox.dart' as obx;
@@ -62,11 +61,8 @@ final _entities = <obx_int.ModelEntity>[
 ///
 /// Note: for desktop apps it is recommended to specify a unique [directory].
 ///
-/// See [obx.Store.new] for an explanation of all parameters.
-///
-/// For Flutter apps, also calls `loadObjectBoxLibraryAndroidCompat()` from
-/// the ObjectBox Flutter library to fix loading the native ObjectBox library
-/// on Android 6 and older.
+/// Use [obx.Store.new] directly to use all its options. See its
+/// documentation for an explanation of all parameters.
 Future<obx.Store> openStore({
   String? directory,
   int? maxDBSizeInKB,
@@ -76,7 +72,6 @@ Future<obx.Store> openStore({
   bool queriesCaseSensitiveDefault = true,
   String? macosApplicationGroup,
 }) async {
-  await loadObjectBoxLibraryAndroidCompat();
   return obx.Store(
     getObjectBoxModel(),
     directory: directory ?? (await defaultStoreDirectory()).path,
@@ -122,33 +117,33 @@ obx_int.ModelDefinition getObjectBoxModel() {
           setId: (ObjectBoxLocalCacheEntryEntity object, int id) {
             object.objId = id;
           },
-          objectToFB: (ObjectBoxLocalCacheEntryEntity object, fb.Builder fbb) {
-            final keyOffset = fbb.writeString(object.key);
-            final valueOffset = fbb.writeString(object.value);
-            fbb.startTable(5);
-            fbb.addInt64(0, object.objId);
-            fbb.addOffset(1, keyOffset);
-            fbb.addOffset(2, valueOffset);
-            fbb.addInt64(3, object.updatedAtMillis);
-            fbb.finish(fbb.endTable());
-            return object.objId;
-          },
+          objectToFB:
+              (ObjectBoxLocalCacheEntryEntity object, obx_int.Builder fbb) {
+                final keyOffset = fbb.writeString(object.key);
+                final valueOffset = fbb.writeString(object.value);
+                fbb.startTable(5);
+                fbb.addInt64(0, object.objId);
+                fbb.addOffset(1, keyOffset);
+                fbb.addOffset(2, valueOffset);
+                fbb.addInt64(3, object.updatedAtMillis);
+                fbb.finish(fbb.endTable());
+                return object.objId;
+              },
           objectFromFB: (obx.Store store, ByteData fbData) {
-            final buffer = fb.BufferContext(fbData);
+            final buffer = obx_int.BufferContext(fbData);
             final rootOffset = buffer.derefObject(0);
-            final objIdParam = const fb.Int64Reader().vTableGet(
+            final objIdParam = const obx_int.Int64Reader().vTableGet(
               buffer,
               rootOffset,
               4,
               0,
             );
-            final keyParam = const fb.StringReader(
-              asciiOptimization: true,
-            ).vTableGet(buffer, rootOffset, 6, '');
-            final valueParam = const fb.StringReader(
+            final keyParam = const obx_int.StringReader(asciiOptimization: true)
+                .vTableGet(buffer, rootOffset, 6, '');
+            final valueParam = const obx_int.StringReader(
               asciiOptimization: true,
             ).vTableGet(buffer, rootOffset, 8, '');
-            final updatedAtMillisParam = const fb.Int64Reader().vTableGet(
+            final updatedAtMillisParam = const obx_int.Int64Reader().vTableGet(
               buffer,
               rootOffset,
               10,

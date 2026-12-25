@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'feed_bloc.dart';
@@ -9,6 +9,7 @@ part of 'feed_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$FeedEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedEvent()';
+    return 'FeedEvent()';
 }
 
 
@@ -227,7 +228,7 @@ class _Started implements FeedEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -236,7 +237,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedEvent.started()';
+    return 'FeedEvent.started()';
 }
 
 
@@ -264,16 +265,18 @@ _$SectionRequestedCopyWith<_SectionRequested> get copyWith => __$SectionRequeste
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SectionRequested&&(identical(other.section, section) || other.section == section));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SectionRequested&&(identical(other.section, section) || other.section == section));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,section);
+int get hashCode {
+    return Object.hash(runtimeType,section);
+}
 
 @override
 String toString() {
-  return 'FeedEvent.sectionRequested(section: $section)';
+    return 'FeedEvent.sectionRequested(section: $section)';
 }
 
 
@@ -330,16 +333,18 @@ _$SectionRetriedCopyWith<_SectionRetried> get copyWith => __$SectionRetriedCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SectionRetried&&(identical(other.section, section) || other.section == section));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SectionRetried&&(identical(other.section, section) || other.section == section));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,section);
+int get hashCode {
+    return Object.hash(runtimeType,section);
+}
 
 @override
 String toString() {
-  return 'FeedEvent.sectionRetried(section: $section)';
+    return 'FeedEvent.sectionRetried(section: $section)';
 }
 
 
@@ -391,7 +396,7 @@ class _ListRetried implements FeedEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListRetried);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ListRetried);
 }
 
 
@@ -400,7 +405,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedEvent.listRetried()';
+    return 'FeedEvent.listRetried()';
 }
 
 
@@ -423,7 +428,7 @@ class _Refreshed implements FeedEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Refreshed);
 }
 
 
@@ -432,7 +437,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedEvent.refreshed()';
+    return 'FeedEvent.refreshed()';
 }
 
 
@@ -455,7 +460,7 @@ class _LoadMore implements FeedEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadMore);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadMore);
 }
 
 
@@ -464,7 +469,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FeedEvent.loadMore()';
+    return 'FeedEvent.loadMore()';
 }
 
 
@@ -492,16 +497,18 @@ _$QuerySubmittedCopyWith<_QuerySubmitted> get copyWith => __$QuerySubmittedCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuerySubmitted&&(identical(other.query, query) || other.query == query));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuerySubmitted&&(identical(other.query, query) || other.query == query));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,query);
+int get hashCode {
+    return Object.hash(runtimeType,query);
+}
 
 @override
 String toString() {
-  return 'FeedEvent.querySubmitted(query: $query)';
+    return 'FeedEvent.querySubmitted(query: $query)';
 }
 
 
@@ -558,16 +565,18 @@ _$ScrolledCopyWith<_Scrolled> get copyWith => __$ScrolledCopyWithImpl<_Scrolled>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Scrolled&&(identical(other.offset, offset) || other.offset == offset));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Scrolled&&(identical(other.offset, offset) || other.offset == offset));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,offset);
+int get hashCode {
+    return Object.hash(runtimeType,offset);
+}
 
 @override
 String toString() {
-  return 'FeedEvent.scrolled(offset: $offset)';
+    return 'FeedEvent.scrolled(offset: $offset)';
 }
 
 
@@ -622,16 +631,21 @@ $FeedStateCopyWith<FeedState> get copyWith => _$FeedStateCopyWithImpl<FeedState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedState&&(identical(other.highlightsState, highlightsState) || other.highlightsState == highlightsState)&&(identical(other.picksState, picksState) || other.picksState == picksState)&&(identical(other.listState, listState) || other.listState == listState)&&(identical(other.loadMoreState, loadMoreState) || other.loadMoreState == loadMoreState)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.total, total) || other.total == total)&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other.recentSearches, recentSearches)&&(identical(other.isSearchVisible, isSearchVisible) || other.isSearchVisible == isSearchVisible));
+  final _this = this as FeedState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedState&&(identical(other.highlightsState, _this.highlightsState) || other.highlightsState == _this.highlightsState)&&(identical(other.picksState, _this.picksState) || other.picksState == _this.picksState)&&(identical(other.listState, _this.listState) || other.listState == _this.listState)&&(identical(other.loadMoreState, _this.loadMoreState) || other.loadMoreState == _this.loadMoreState)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.hasMore, _this.hasMore) || other.hasMore == _this.hasMore)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.query, _this.query) || other.query == _this.query)&&const DeepCollectionEquality().equals(other.recentSearches, _this.recentSearches)&&(identical(other.isSearchVisible, _this.isSearchVisible) || other.isSearchVisible == _this.isSearchVisible));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,highlightsState,picksState,listState,loadMoreState,page,hasMore,total,query,const DeepCollectionEquality().hash(recentSearches),isSearchVisible);
+int get hashCode {
+  final _this = this as FeedState;
+  return Object.hash(runtimeType,_this.highlightsState,_this.picksState,_this.listState,_this.loadMoreState,_this.page,_this.hasMore,_this.total,_this.query,const DeepCollectionEquality().hash(_this.recentSearches),_this.isSearchVisible);
+}
 
 @override
 String toString() {
-  return 'FeedState(highlightsState: $highlightsState, picksState: $picksState, listState: $listState, loadMoreState: $loadMoreState, page: $page, hasMore: $hasMore, total: $total, query: $query, recentSearches: $recentSearches, isSearchVisible: $isSearchVisible)';
+  final _this = this as FeedState;
+  return 'FeedState(highlightsState: ${_this.highlightsState}, picksState: ${_this.picksState}, listState: ${_this.listState}, loadMoreState: ${_this.loadMoreState}, page: ${_this.page}, hasMore: ${_this.hasMore}, total: ${_this.total}, query: ${_this.query}, recentSearches: ${_this.recentSearches}, isSearchVisible: ${_this.isSearchVisible})';
 }
 
 
@@ -660,7 +674,7 @@ class _$FeedStateCopyWithImpl<$Res>
 /// Create a copy of FeedState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? highlightsState = null,Object? picksState = null,Object? listState = null,Object? loadMoreState = null,Object? page = null,Object? hasMore = null,Object? total = null,Object? query = null,Object? recentSearches = null,Object? isSearchVisible = null,}) {
-  return _then(_self.copyWith(
+  return _then(FeedState(
 highlightsState: null == highlightsState ? _self.highlightsState : highlightsState // ignore: cast_nullable_to_non_nullable
 as BlocStatus<List<FeedItemEntity>>,picksState: null == picksState ? _self.picksState : picksState // ignore: cast_nullable_to_non_nullable
 as BlocStatus<List<FeedItemEntity>>,listState: null == listState ? _self.listState : listState // ignore: cast_nullable_to_non_nullable
@@ -848,7 +862,7 @@ return $default(_that.highlightsState,_that.picksState,_that.listState,_that.loa
 
 
 class _FeedState implements FeedState {
-  const _FeedState({this.highlightsState = const BlocStatus<List<FeedItemEntity>>.initial(), this.picksState = const BlocStatus<List<FeedItemEntity>>.initial(), this.listState = const BlocStatus<List<FeedItemEntity>>.initial(), this.loadMoreState = const BlocStatus<void>.initial(), this.page = 1, this.hasMore = false, this.total = 0, this.query = '', final  List<String> recentSearches = const <String>[], this.isSearchVisible = true}): _recentSearches = recentSearches;
+  const _FeedState({this.highlightsState = const BlocStatus<List<FeedItemEntity>>.initial(), this.picksState = const BlocStatus<List<FeedItemEntity>>.initial(), this.listState = const BlocStatus<List<FeedItemEntity>>.initial(), this.loadMoreState = const BlocStatus<void>.initial(), this.page = 1, this.hasMore = false, this.total = 0, this.query = '',  List<String> recentSearches = const <String>[], this.isSearchVisible = true}): _recentSearches = recentSearches;
   
 
 @override@JsonKey() final  BlocStatus<List<FeedItemEntity>> highlightsState;
@@ -881,16 +895,18 @@ _$FeedStateCopyWith<_FeedState> get copyWith => __$FeedStateCopyWithImpl<_FeedSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedState&&(identical(other.highlightsState, highlightsState) || other.highlightsState == highlightsState)&&(identical(other.picksState, picksState) || other.picksState == picksState)&&(identical(other.listState, listState) || other.listState == listState)&&(identical(other.loadMoreState, loadMoreState) || other.loadMoreState == loadMoreState)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.total, total) || other.total == total)&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._recentSearches, _recentSearches)&&(identical(other.isSearchVisible, isSearchVisible) || other.isSearchVisible == isSearchVisible));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedState&&(identical(other.highlightsState, highlightsState) || other.highlightsState == highlightsState)&&(identical(other.picksState, picksState) || other.picksState == picksState)&&(identical(other.listState, listState) || other.listState == listState)&&(identical(other.loadMoreState, loadMoreState) || other.loadMoreState == loadMoreState)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.total, total) || other.total == total)&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other.recentSearches, _recentSearches)&&(identical(other.isSearchVisible, isSearchVisible) || other.isSearchVisible == isSearchVisible));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,highlightsState,picksState,listState,loadMoreState,page,hasMore,total,query,const DeepCollectionEquality().hash(_recentSearches),isSearchVisible);
+int get hashCode {
+    return Object.hash(runtimeType,highlightsState,picksState,listState,loadMoreState,page,hasMore,total,query,const DeepCollectionEquality().hash(_recentSearches),isSearchVisible);
+}
 
 @override
 String toString() {
-  return 'FeedState(highlightsState: $highlightsState, picksState: $picksState, listState: $listState, loadMoreState: $loadMoreState, page: $page, hasMore: $hasMore, total: $total, query: $query, recentSearches: $recentSearches, isSearchVisible: $isSearchVisible)';
+    return 'FeedState(highlightsState: $highlightsState, picksState: $picksState, listState: $listState, loadMoreState: $loadMoreState, page: $page, hasMore: $hasMore, total: $total, query: $query, recentSearches: $recentSearches, isSearchVisible: $isSearchVisible)';
 }
 
 

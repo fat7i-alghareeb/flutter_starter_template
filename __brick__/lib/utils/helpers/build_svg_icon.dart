@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show BoxFit, Color, ColorFilter, BlendMode;
 import 'package:vector_graphics/vector_graphics.dart';
 

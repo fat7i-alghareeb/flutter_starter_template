@@ -86,6 +86,7 @@ class NotificationFcmService {
       await onForegroundMessage(payload);
     });
 
+    // ignore: deprecated_member_use
     _tokenRefreshSub ??= _messaging.onTokenRefresh.listen((token) {
       _cachedToken = token;
       if (config.enableDebugLogs) {
@@ -101,6 +102,7 @@ class NotificationFcmService {
 
   Future<String?> getDeviceToken() async {
     if (_cachedToken != null) return _cachedToken;
+    // ignore: deprecated_member_use
     _cachedToken = await _messaging.getToken();
     return _cachedToken;
   }
@@ -118,6 +120,7 @@ class NotificationFcmService {
   }
 
   Future<void> deleteToken() async {
+    // ignore: deprecated_member_use
     await _messaging.deleteToken();
     _cachedToken = null;
   }

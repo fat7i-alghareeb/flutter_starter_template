@@ -1,5 +1,5 @@
 import 'package:dio_refresh_bot/dio_refresh_bot.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:{{project_name}}/core/domain/user_entity.dart';

@@ -2,7 +2,9 @@
 // one from dart:ui and makes `TextDirection.rtl` a compile error. The app's
 // own barrel hides it the same way.
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter_localizations/flutter_localizations.dart' as legacy_l10n;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:{{project_name}}/core/layout/app_layout_scope.dart';
@@ -85,6 +87,11 @@ Future<void> pumpApp(
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        ...GlobalMaterialLocalizations.delegates,
+        // ignore: deprecated_member_use
+        ...legacy_l10n.GlobalMaterialLocalizations.delegates,
+      ],
       theme: brightness == Brightness.dark ? AppTheme.dark : AppTheme.light,
       builder: (context, widget) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
@@ -152,7 +159,12 @@ Future<void> pumpLocalizedApp(
           debugShowCheckedModeBanner: false,
           locale: locale,
           supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
-          localizationsDelegates: context.localizationDelegates,
+          localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+            ...GlobalMaterialLocalizations.delegates,
+            // ignore: deprecated_member_use
+            ...legacy_l10n.GlobalMaterialLocalizations.delegates,
+            ...context.localizationDelegates,
+          ],
           theme: brightness == Brightness.dark ? AppTheme.dark : AppTheme.light,
           builder: (context, widget) => AppLayoutHost(
             child: Directionality(

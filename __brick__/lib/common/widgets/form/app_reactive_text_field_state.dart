@@ -456,7 +456,7 @@ class _AppReactiveTextFieldState extends State<AppReactiveTextField>
     required Map<String, ValidationMessageFunction> messages,
     required double? fieldHeight,
   }) {
-    final inputDecoration = InputDecoration(
+    final inputDecoration = legacy_material.InputDecoration(
       isDense: true,
       // The container around the field owns the fill. Without this the
       // theme's `filled: true` paints a second, differently coloured box
@@ -464,10 +464,10 @@ class _AppReactiveTextFieldState extends State<AppReactiveTextField>
       filled: false,
       hintText: widget.hintText.isNullOrBlank ? null : widget.hintText,
       hintStyle: hintStyle,
-      border: InputBorder.none,
-      enabledBorder: InputBorder.none,
-      focusedBorder: InputBorder.none,
-      disabledBorder: InputBorder.none,
+      border: legacy_material.InputBorder.none,
+      enabledBorder: legacy_material.InputBorder.none,
+      focusedBorder: legacy_material.InputBorder.none,
+      disabledBorder: legacy_material.InputBorder.none,
       contentPadding: EdgeInsets.zero,
     );
 
@@ -494,7 +494,7 @@ class _AppReactiveTextFieldState extends State<AppReactiveTextField>
             ),
           if (widget.affixes.prefixIcon != null) AppSpacing.sm.horizontalSpace,
           Expanded(
-            child: ReactiveTextField<String>(
+            child: legacy_material.Material(type: legacy_material.MaterialType.transparency, child: ReactiveTextField<String>(
               formControlName: widget.formControlName,
               focusNode: _focusNode,
               keyboardType: keyboardType(widget._type),
@@ -535,7 +535,7 @@ class _AppReactiveTextFieldState extends State<AppReactiveTextField>
                 final isValid = control.valid;
                 widget.onSubmitted?.call(normalized, isValid);
               },
-            ),
+            )),
           ),
           if (suffixWidget != null || widget.affixes.suffixIcon != null) ...[
             AppSpacing.sm.horizontalSpace,

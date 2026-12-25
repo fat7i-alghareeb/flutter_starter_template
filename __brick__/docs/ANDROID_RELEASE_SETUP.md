@@ -19,8 +19,8 @@ every setting carries its reason.
 > (arm64 only, R8, shrunk resources, compressed native libraries), with the
 > files below pasted as they are.
 
-Pinned versions (match Flutter 3.44.x): **AGP 9.0.1 · Kotlin 2.3.20 ·
-Gradle 9.1.0 · compileSdk 37 · targetSdk 36 · minSdk 24 · Java 17**. When you
+Pinned versions (match Flutter 3.50.x): **AGP 9.3.1 · Kotlin 2.4.20 ·
+Gradle 9.5.0 · compileSdk 37 · targetSdk 36 · minSdk 24 · Java 17**. When you
 move Flutter, revisit the lines marked 🔁.
 
 ---
@@ -104,8 +104,8 @@ plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
     // 🔁 Move with Flutter: the versions `flutter create` writes are the
     // ones its Gradle plugin is tested against.
-    id("com.android.application") version "9.0.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.3.20" apply false
+    id("com.android.application") version "9.3.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
 }
 
 include(":app")
@@ -146,7 +146,8 @@ android.newDsl=false
 # (firebase_core, flutter_timezone, flutter_udid, objectbox_flutter_libs):
 # AGP 9 hard-fails any module that applies KGP while built-in Kotlin is on.
 # The cost: plugins that already migrated off KGP get their Kotlin silently
-# skipped — that is why pubspec.yaml pins `device_info_plus: 13.1.0`.
+# skipped (`device_info_plus 13.2.0` hit this; `13.3.0+` conditionally
+# applies KGP when built-in Kotlin is off).
 android.builtInKotlin=false
 ```
 
@@ -160,7 +161,7 @@ distributionPath=wrapper/dists
 zipStoreBase=GRADLE_USER_HOME
 zipStorePath=wrapper/dists
 # 🔁
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.1.0-all.zip
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.5.0-all.zip
 ```
 
 ## 6. `android/app/build.gradle.kts`
@@ -196,7 +197,7 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
-        // Required by flutter_local_notifications 22.
+        // Required by flutter_local_notifications 23.
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

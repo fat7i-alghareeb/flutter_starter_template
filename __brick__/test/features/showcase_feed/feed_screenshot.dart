@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -100,7 +100,10 @@ void feedScreenshot({required Locale locale, required Brightness brightness}) {
             debugShowCheckedModeBanner: false,
             locale: locale,
             supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
-            localizationsDelegates: context.localizationDelegates,
+            localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+              ...GlobalMaterialLocalizations.delegates,
+              ...context.localizationDelegates,
+            ],
             theme: brightness == Brightness.dark
                 ? AppTheme.dark
                 : AppTheme.light,

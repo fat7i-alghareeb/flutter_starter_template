@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../common/widgets/ds/ds.dart';
 import '../../../../../common/widgets/top_banner_slot.dart';

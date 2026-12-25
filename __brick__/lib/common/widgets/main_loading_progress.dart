@@ -1,7 +1,7 @@
 // Custom widget to control the size of the ResponsiveCircularProgressIndicator globally
 import 'dart:ui' show Color;
 
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show
         StatelessWidget,
         BuildContext,

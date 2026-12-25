@@ -234,38 +234,12 @@ PatchResult patchWindowsMain(String source) {
   return PatchResult(PatchOutcome.patched, out);
 }
 
-/// macos/Runner/MainFlutterWindow.swift — create the window hidden, so
-/// there is no empty rectangle before the first frame (window_manager's
-/// «hidden at launch»).
-PatchResult patchMacosMainWindow(String source) {
-  if (source.contains('hiddenWindowAtLaunch')) {
-    return PatchResult(PatchOutcome.alreadyPatched, source);
-  }
-  if (!source.contains('class MainFlutterWindow: NSWindow')) {
-    return PatchResult(PatchOutcome.notFound, source);
-  }
-  var out = source;
-  if (!out.contains('import window_manager')) {
-    out = out.replaceFirst(
-      'import FlutterMacOS',
-      'import FlutterMacOS\nimport window_manager',
-    );
-  }
-  final close = out.lastIndexOf('}');
-  if (close < 0) return PatchResult(PatchOutcome.notFound, source);
-  out =
-      '${out.substring(0, close)}\n'
-      '  // Created hidden; Dart shows the window once its first frame is on\n'
-      '  // screen (`AppWindow.showWhenReady`).\n'
-      '  override public func order(\n'
-      '    _ place: NSWindow.OrderingMode, relativeTo otherWin: Int\n'
-      '  ) {\n'
-      '    super.order(place, relativeTo: otherWin)\n'
-      '    hiddenWindowAtLaunch()\n'
-      '  }\n'
-      '}\n';
-  return PatchResult(PatchOutcome.patched, out);
-}
+/// macos/Runner/MainFlutterWindow.swift — kept as a no-op note:
+/// `window_manager` 0.6+/0.7+ is built on nativeapi (FFI) with no macOS Swift
+/// plugin module and no `hiddenWindowAtLaunch()` helper. Injecting the old
+/// 0.5.x snippet breaks macOS builds on Flutter 3.50+.
+PatchResult patchMacosMainWindow(String source) =>
+    PatchResult(PatchOutcome.alreadyPatched, source);
 
 /// macos/Runner/*.entitlements — the app is sandboxed, and a sandboxed app
 /// may not open a network connection unless it says so. Without

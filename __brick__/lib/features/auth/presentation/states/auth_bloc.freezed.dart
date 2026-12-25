@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'auth_bloc.dart';
@@ -9,6 +9,7 @@ part of 'auth_bloc.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthEvent);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthEvent);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent()';
+    return 'AuthEvent()';
 }
 
 
@@ -203,7 +204,7 @@ class _Started implements AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Started);
 }
 
 
@@ -212,7 +213,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent.started()';
+    return 'AuthEvent.started()';
 }
 
 
@@ -241,16 +242,18 @@ _$SignInRequestedCopyWith<_SignInRequested> get copyWith => __$SignInRequestedCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignInRequested&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignInRequested&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,email,password);
+int get hashCode {
+    return Object.hash(runtimeType,email,password);
+}
 
 @override
 String toString() {
-  return 'AuthEvent.signInRequested(email: $email, password: $password)';
+    return 'AuthEvent.signInRequested(email: $email, password: $password)';
 }
 
 
@@ -303,7 +306,7 @@ class _SignOutRequested implements AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignOutRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignOutRequested);
 }
 
 
@@ -312,7 +315,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent.signOutRequested()';
+    return 'AuthEvent.signOutRequested()';
 }
 
 
@@ -335,7 +338,7 @@ class _ContinueAsGuestRequested implements AuthEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContinueAsGuestRequested);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContinueAsGuestRequested);
 }
 
 
@@ -344,7 +347,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'AuthEvent.continueAsGuestRequested()';
+    return 'AuthEvent.continueAsGuestRequested()';
 }
 
 
@@ -373,16 +376,21 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.signInStatus, signInStatus) || other.signInStatus == signInStatus)&&(identical(other.signOutStatus, signOutStatus) || other.signOutStatus == signOutStatus)&&(identical(other.wasCancelled, wasCancelled) || other.wasCancelled == wasCancelled));
+  final _this = this as AuthState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.signInStatus, _this.signInStatus) || other.signInStatus == _this.signInStatus)&&(identical(other.signOutStatus, _this.signOutStatus) || other.signOutStatus == _this.signOutStatus)&&(identical(other.wasCancelled, _this.wasCancelled) || other.wasCancelled == _this.wasCancelled));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,signInStatus,signOutStatus,wasCancelled);
+int get hashCode {
+  final _this = this as AuthState;
+  return Object.hash(runtimeType,_this.signInStatus,_this.signOutStatus,_this.wasCancelled);
+}
 
 @override
 String toString() {
-  return 'AuthState(signInStatus: $signInStatus, signOutStatus: $signOutStatus, wasCancelled: $wasCancelled)';
+  final _this = this as AuthState;
+  return 'AuthState(signInStatus: ${_this.signInStatus}, signOutStatus: ${_this.signOutStatus}, wasCancelled: ${_this.wasCancelled})';
 }
 
 
@@ -411,7 +419,7 @@ class _$AuthStateCopyWithImpl<$Res>
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? signInStatus = null,Object? signOutStatus = null,Object? wasCancelled = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuthState(
 signInStatus: null == signInStatus ? _self.signInStatus : signInStatus // ignore: cast_nullable_to_non_nullable
 as BlocStatus<UserEntity>,signOutStatus: null == signOutStatus ? _self.signOutStatus : signOutStatus // ignore: cast_nullable_to_non_nullable
 as BlocStatus<void>,wasCancelled: null == wasCancelled ? _self.wasCancelled : wasCancelled // ignore: cast_nullable_to_non_nullable
@@ -597,16 +605,18 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.signInStatus, signInStatus) || other.signInStatus == signInStatus)&&(identical(other.signOutStatus, signOutStatus) || other.signOutStatus == signOutStatus)&&(identical(other.wasCancelled, wasCancelled) || other.wasCancelled == wasCancelled));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.signInStatus, signInStatus) || other.signInStatus == signInStatus)&&(identical(other.signOutStatus, signOutStatus) || other.signOutStatus == signOutStatus)&&(identical(other.wasCancelled, wasCancelled) || other.wasCancelled == wasCancelled));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,signInStatus,signOutStatus,wasCancelled);
+int get hashCode {
+    return Object.hash(runtimeType,signInStatus,signOutStatus,wasCancelled);
+}
 
 @override
 String toString() {
-  return 'AuthState(signInStatus: $signInStatus, signOutStatus: $signOutStatus, wasCancelled: $wasCancelled)';
+    return 'AuthState(signInStatus: $signInStatus, signOutStatus: $signOutStatus, wasCancelled: $wasCancelled)';
 }
 
 

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy_material;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:{{project_name}}/common/widgets/form/app_reactive_text_field.dart';
@@ -42,7 +44,9 @@ void main() {
     ) async {
       await pumpField(tester, brightness);
 
-      final fields = tester.widgetList<TextField>(find.byType(TextField));
+      final fields = tester.widgetList<legacy_material.TextField>(
+        find.byType(legacy_material.TextField),
+      );
       expect(fields, isNotEmpty);
       for (final field in fields) {
         expect(

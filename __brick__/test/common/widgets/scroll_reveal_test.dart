@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:{{project_name}}/common/widgets/scroll_reveal.dart';
 import 'package:{{project_name}}/utils/constants/design_constants.dart';
@@ -44,7 +43,10 @@ void main() {
     addTearDown(controller.dispose);
     // Pumped by hand: `pumpApp` waits out every entrance before returning.
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: list(controller))),
+      MaterialApp(
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: Scaffold(body: list(controller)),
+      ),
     );
 
     // Started, not finished.

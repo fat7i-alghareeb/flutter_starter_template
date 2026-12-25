@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
@@ -110,7 +110,7 @@ class AppScaffold extends StatelessWidget {
   const AppScaffold._({
     super.key,
     required this.child,
-    required Set<ScaffoldFeature> features,
+    required this._features,
     this.scaffoldConfig = const AppScaffoldConfig(),
     this.appBarConfig,
     this.searchConfig,
@@ -121,7 +121,7 @@ class AppScaffold extends StatelessWidget {
     this.topSpacing = 0,
     this.afterAppBarSpacing = AppSpacing.md,
     this.afterSearchSpacing = AppSpacing.md,
-  }) : _features = features;
+  });
 
   /// Creates a scaffold that renders only the [child] body.
   ///

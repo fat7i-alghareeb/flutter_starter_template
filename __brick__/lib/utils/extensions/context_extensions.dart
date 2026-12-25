@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../common/widgets/ds/app_icons.dart';
 import '../../core/layout/app_layout.dart';

@@ -1,6 +1,7 @@
+// ignore_for_file: deprecated_member_use
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:window_manager/legacy.dart';
 
 import '../../common/widgets/ds/app_icons.dart';
 import '../../common/widgets/ds/app_mark.dart';
@@ -164,8 +165,7 @@ class _TitleBar extends StatelessWidget {
     );
 
     final start = <Widget>[
-      // macOS draws its traffic lights here; leave them room.
-      if (mac) const SizedBox(width: 76) else const SizedBox(width: 6),
+      const SizedBox(width: 6),
       if (sidebar && config.onToggleSidebar != null)
         _BarIcon(
           icon: AppIcons.panelLeft,
@@ -254,10 +254,12 @@ class _TitleBar extends StatelessWidget {
       child: SizedBox(
         height: height,
         child: Row(
-          // Caption buttons stay top-right on Windows in either language;
-          // only the bar's own content follows the reading direction.
+          // macOS traffic lights stay top-left and Windows caption buttons
+          // stay top-right in every language; only the bar's own content
+          // follows the reading direction.
           textDirection: TextDirection.ltr,
           children: <Widget>[
+            if (mac) const SizedBox(width: 78),
             Expanded(
               child: Directionality(
                 textDirection: Directionality.of(context),

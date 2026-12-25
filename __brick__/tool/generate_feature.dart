@@ -86,7 +86,7 @@ void _log(String message, {String icon = '•'}) {
 }
 
 Future<void> _runBuildRunner() async {
-  const cmd = ['run', 'build_runner', 'build', '--delete-conflicting-outputs'];
+  const cmd = ['run', 'build_runner', 'build'];
   _log('Running: dart ${cmd.join(' ')}', icon: '🏗️');
   final sw = Stopwatch()..start();
 
@@ -419,7 +419,7 @@ abstract class ${name.pascal}State with _\$${name.pascal}State {
 
   await write(
     'presentation/ui/screens/${name.snake}_screen.dart',
-    """import 'package:flutter/material.dart';
+    """import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/injection/injectable.dart';
@@ -452,7 +452,7 @@ class ${name.pascal}Screen extends StatelessWidget {
 
   await write(
     'presentation/ui/widgets/${name.snake}_body.dart',
-    """import 'package:flutter/material.dart';
+    """import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../common/widgets/ds/ds.dart';
@@ -518,7 +518,7 @@ class ${name.pascal}Body extends StatelessWidget {
 
   await write(
     'presentation/ui/widgets/${name.snake}_card.dart',
-    """import 'package:flutter/material.dart';
+    """import 'package:material_ui/material_ui.dart';
 
 import '../../../../../common/widgets/ds/ds.dart';
 import '../../../domain/entities/${name.snake}_entity.dart';

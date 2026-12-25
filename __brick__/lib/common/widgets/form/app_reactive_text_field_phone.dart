@@ -162,7 +162,7 @@ extension _AppReactiveTextFieldPhone on _AppReactiveTextFieldState {
               alignment: direction == TextDirection.ltr
                   ? Alignment.centerLeft
                   : Alignment.centerRight,
-              child: InternationalPhoneNumberInput(
+              child: legacy_material.Material(type: legacy_material.MaterialType.transparency, child: InternationalPhoneNumberInput(
                 key: ValueKey<String>('${widget.formControlName}_phone'),
                 isEnabled: widget.enabled,
                 textFieldController: phoneController,
@@ -184,11 +184,11 @@ extension _AppReactiveTextFieldPhone on _AppReactiveTextFieldState {
                   trailingSpace: false,
                 ),
                 autoFocusSearch: true,
-                searchBoxDecoration: InputDecoration(
+                searchBoxDecoration: legacy_material.InputDecoration(
                   isDense: true,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
+                  border: legacy_material.InputBorder.none,
+                  enabledBorder: legacy_material.InputBorder.none,
+                  focusedBorder: legacy_material.InputBorder.none,
                   contentPadding: EdgeInsets.zero,
                   hintText: AppStrings.search,
                 ),
@@ -313,15 +313,15 @@ extension _AppReactiveTextFieldPhone on _AppReactiveTextFieldState {
                     );
                   }
                 },
-                inputDecoration: const InputDecoration(
+                inputDecoration: const legacy_material.InputDecoration(
                   isDense: true,
                   // The container around the field owns the fill (see
                   // `AppReactiveTextField`): no second box inside it.
                   filled: false,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  disabledBorder: InputBorder.none,
+                  border: legacy_material.InputBorder.none,
+                  enabledBorder: legacy_material.InputBorder.none,
+                  focusedBorder: legacy_material.InputBorder.none,
+                  disabledBorder: legacy_material.InputBorder.none,
                   contentPadding: EdgeInsets.zero,
                 ),
                 hintText: widget.hintText.isNullOrBlank
@@ -412,7 +412,7 @@ extension _AppReactiveTextFieldPhone on _AppReactiveTextFieldState {
                   if (!_looksLikeE164(phone)) return;
                   widget.onSubmitted?.call(phone, control.valid);
                 },
-              ),
+              )),
             ),
           ),
         );

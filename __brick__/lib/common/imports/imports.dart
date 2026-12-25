@@ -8,7 +8,7 @@ export 'dart:math';
 
 export 'package:easy_localization/easy_localization.dart' hide TextDirection;
 // Flutter (UI layer)
-export 'package:flutter/material.dart';
+export 'package:material_ui/material_ui.dart';
 export 'package:flutter/widgets.dart';
 
 export '../../core/injection/injectable.dart';

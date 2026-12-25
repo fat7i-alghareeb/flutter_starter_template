@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
 import '../../../../common/widgets/app_affixes.dart';
@@ -100,8 +100,8 @@ class AppReactiveDateTimeField extends StatefulWidget {
     this.acceptSameDay = true,
     this.allowedStartDate,
     this.allowedEndDate,
-    required AppReactiveDateTimeFieldType type,
-  }) : _type = type;
+    required this._type,
+  });
 
   factory AppReactiveDateTimeField.dateTime({
     Key? key,

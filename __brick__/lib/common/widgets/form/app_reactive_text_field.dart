@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as legacy_material;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
@@ -106,8 +108,8 @@ class AppReactiveTextField extends StatefulWidget {
     this.phoneUseEmojiFlags = true,
     this.phoneDefaultIsoCode,
 
-    required _AppReactiveTextFieldType type,
-  }) : _type = type;
+    required this._type,
+  });
 
   factory AppReactiveTextField.text({
     Key? key,

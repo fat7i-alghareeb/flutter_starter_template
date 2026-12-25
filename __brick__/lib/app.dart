@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:device_preview_plus/device_preview_plus.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -232,7 +232,10 @@ class _AppState extends State<App> {
               themeMode: themeController.themeMode,
               themeAnimationDuration: AppDurations.themeAnimation,
               themeAnimationCurve: AppCurves.theme,
-              localizationsDelegates: context.localizationDelegates,
+              localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+  ...GlobalMaterialLocalizations.delegates,
+  ...context.localizationDelegates,
+],
               supportedLocales: context.supportedLocales,
               locale: devicePreviewEnabled
                   ? DevicePreview.locale(context)
@@ -280,39 +283,42 @@ class _AppState extends State<App> {
                   // The reader's own text size, kept between 85% and 130%
                   // (past that the bar, the cards and the rail stop fitting),
                   // and a little more in a big window.
-                  child: AppTextScaleHost(
-                    // Device type and window size classes for this frame —
-                    // right in the first frame, and in the same frame as a
-                    // rotation or a window resize (`docs/RESPONSIVE.md`).
-                    child: AppLayoutHost(
-                      reader: getIt.isRegistered<LayoutReader>()
-                          ? getIt<LayoutReader>()
-                          : null,
-                      child: AdaptiveTypography(
-                        // A change of language rebuilds the whole app in
-                        // place. Keyed to `Localizations`, not to
-                        // `context.locale`: the `Localizations` locale
-                        // changes only once the new strings are LOADED; a
-                        // rebuild fired on `context.locale` can run before
-                        // that on a cold start — the direction flips and
-                        // every word stays in the old language.
-                        child: RebuildOnLocaleChange(
-                          locale: Localizations.localeOf(context),
-                          // Only wrap when stage tools are compiled in, so
-                          // regular builds do not pay for an extra widget.
-                          // Desktop: the app's own title bar over it all —
-                          // pages, dialogs and banners alike.
-                          // The keyboard shortcuts and, on macOS, the menu
-                          // bar — one set of handlers for both.
-                          child: AppMenuBar(
-                            handlers: _shortcutHandlers(appRouterConfig),
-                            child: AppShortcuts(
+                  // ignore: deprecated_member_use
+                  child: MaterialUiCompatibilityBridge(
+                    child: AppTextScaleHost(
+                      // Device type and window size classes for this frame —
+                      // right in the first frame, and in the same frame as a
+                      // rotation or a window resize (`docs/RESPONSIVE.md`).
+                      child: AppLayoutHost(
+                        reader: getIt.isRegistered<LayoutReader>()
+                            ? getIt<LayoutReader>()
+                            : null,
+                        child: AdaptiveTypography(
+                          // A change of language rebuilds the whole app in
+                          // place. Keyed to `Localizations`, not to
+                          // `context.locale`: the `Localizations` locale
+                          // changes only once the new strings are LOADED; a
+                          // rebuild fired on `context.locale` can run before
+                          // that on a cold start — the direction flips and
+                          // every word stays in the old language.
+                          child: RebuildOnLocaleChange(
+                            locale: Localizations.localeOf(context),
+                            // Only wrap when stage tools are compiled in, so
+                            // regular builds do not pay for an extra widget.
+                            // Desktop: the app's own title bar over it all —
+                            // pages, dialogs and banners alike.
+                            // The keyboard shortcuts and, on macOS, the menu
+                            // bar — one set of handlers for both.
+                            child: AppMenuBar(
                               handlers: _shortcutHandlers(appRouterConfig),
-                              child: AppDesktopFrame(
-                                config: _titleBarConfig(context),
-                                child: _stageToolsOn
-                                    ? StageToolsOverlay(child: content)
-                                    : content,
+                              child: AppShortcuts(
+                                handlers: _shortcutHandlers(appRouterConfig),
+                                child: AppDesktopFrame(
+                                  config: _titleBarConfig(context),
+                                  child: _stageToolsOn
+                                      ? StageToolsOverlay(child: content)
+                                      : content,
+                                ),
                               ),
                             ),
                           ),

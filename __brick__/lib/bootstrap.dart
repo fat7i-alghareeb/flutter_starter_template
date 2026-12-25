@@ -3,7 +3,7 @@ import 'dart:developer';
 
 import 'package:dio_refresh_bot/dio_refresh_bot.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show SystemChrome, SystemUiMode;
 import 'package:windows_single_instance/windows_single_instance.dart';
 import 'core/config/app_config.dart';
