@@ -119,21 +119,21 @@ definitions:
         failure: true
 
   android_environment: &android_environment
-    flutter: 3.44.1
+    flutter: 3.50.3
     java: 21
     android_signing:
       - {{project_name}}_release_keystore
 
   windows_environment: &windows_environment
-    flutter: 3.44.1
+    flutter: 3.50.3
 
   macos_environment: &macos_environment
-    flutter: 3.44.1
+    flutter: 3.50.3
     xcode: latest
     cocoapods: default
 
   ios_environment: &ios_environment
-    flutter: 3.44.1
+    flutter: 3.50.3
     xcode: latest
     cocoapods: default
     ios_signing:
